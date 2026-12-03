@@ -4,16 +4,22 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sweet Crumbs — Easy Baking at Home | 25 Foolproof Recipes</title>
+    <title>Sweet Crumbs — Bake with Confidence, Right from Home</title>
     <meta name="description"
-        content="Sweet Crumbs is a beginner-friendly 36-page baking ebook with 25 tested recipes, cup and gram measurements, and troubleshooting tips. Instant PDF download for $4.99." />
-    <meta name="theme-color" content="#fbf7f1" />
-    <meta property="og:title" content="Sweet Crumbs — Easy Baking at Home" />
+        content="A beginner-friendly digital cookbook with 25 simple, foolproof recipes, dual grams and cup measurements, and step-by-step troubleshooting guides. Instant PDF download for $4.99." />
+    <meta name="theme-color" content="#fcf8f2" />
+    <meta property="og:title" content="Sweet Crumbs — Bake with Confidence, Right from Home" />
     <meta property="og:description"
-        content="25 foolproof recipes for cookies, cakes, breads and more. Instant PDF download, $4.99." />
+        content="25 foolproof recipes for cookies, cakes, breads and more — dual measurements and troubleshooting guides. Instant PDF download, $4.99." />
     <meta property="og:type" content="website" />
     <link rel="icon"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c2603f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' fill='%23fffdf8' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%239b6733'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' fill='%23fdf8f0' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -21,31 +27,21 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" data-header>
-        <div class="wrap nav">
-            <a class="brand" href="#top" aria-label="Sweet Crumbs, back to top">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 17h16" />
-                        <path d="M5 17a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3" />
-                        <path d="M8.5 10.5c0-1.6 1-2.1 1-3.7" />
-                        <path d="M12 9.5c0-1.7 1-2.2 1-3.9" />
-                        <path d="M15.5 10.5c0-1.6 1-2.1 1-3.7" />
-                    </svg>
-                </span>
-                <span class="brand-name">Sweet&nbsp;Crumbs</span>
-            </a>
+        <div class="wrap header-bar">
+            <a class="wordmark" href="#top" aria-label="Sweet Crumbs, back to top">Sweet Crumbs</a>
+            <span class="pill pill--book" aria-label="E-book">E-Book</span>
 
-            <ul class="nav-links">
-                <li><a href="#inside">What's inside</a></li>
-                <li><a href="#recipes">Recipes</a></li>
-                <li><a href="#reviews">Reviews</a></li>
-                <li><a href="#faq">FAQ</a></li>
-            </ul>
+            <nav class="header-nav" aria-label="Page sections">
+                <a href="#inside">Inside</a>
+                <a href="#recipes">Recipes</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#faq">FAQ</a>
+            </nav>
 
-            <div class="nav-actions">
-                <span class="nav-price">$4.99</span>
-                <button class="btn btn-primary btn-sm" type="button" data-open-checkout>Buy now</button>
+            <div class="header-cta">
+                <button class="btn btn-coffee btn-xs" type="button" data-open-checkout>
+                    Get E-Book — <span class="btn-price">$4.99</span>
+                </button>
                 <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false"
                     aria-controls="mobile-menu">
                     <span class="sr-only">Menu</span>
@@ -64,264 +60,344 @@
             <a href="#recipes">Recipes</a>
             <a href="#reviews">Reviews</a>
             <a href="#faq">FAQ</a>
-            <button class="btn btn-primary" type="button" data-open-checkout>Buy now — $4.99</button>
+            <button class="btn btn-coffee" type="button" data-open-checkout>Get E-Book — $4.99</button>
         </div>
     </header>
 
     <main id="main">
         <section class="hero" id="top" aria-labelledby="hero-title">
-            <div class="wrap hero-grid">
-                <div class="hero-visual" data-reveal>
-                    <div class="hero-stage">
-                        <span class="hero-arch" aria-hidden="true"></span>
-                        <span class="hero-ring" aria-hidden="true"></span>
+            <div class="wrap hero-inner">
+                <p class="pill pill--blush hero-badge" data-reveal>
+                    <span aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="8.5" />
+                            <circle cx="9" cy="10" r="0.9" fill="currentColor" stroke="none" />
+                            <circle cx="14.5" cy="9.5" r="0.9" fill="currentColor" stroke="none" />
+                            <circle cx="10" cy="15" r="0.9" fill="currentColor" stroke="none" />
+                            <circle cx="15" cy="14" r="0.9" fill="currentColor" stroke="none" />
+                        </svg>
+                    </span>
+                    Beginner-friendly digital cookbook
+                </p>
 
-                        <div class="hero-paper" aria-hidden="true">
-                            <span class="paper-tape"></span>
-                            <p class="paper-kicker">Recipe no. 12</p>
-                            <p class="paper-title">Brown butter cookies</p>
-                            <span class="paper-line"></span>
-                            <span class="paper-line"></span>
-                            <span class="paper-line paper-line--short"></span>
-                            <p class="paper-foot">cups + grams</p>
-                        </div>
+                <h1 id="hero-title" data-reveal>Bake with Confidence,<br /><em>Right from Home.</em></h1>
 
-                        <div class="book-scene">
-                        <div class="book">
-                            <span class="book-pages" aria-hidden="true"></span>
-                            <span class="book-spine" aria-hidden="true"></span>
-                            <div class="book-cover">
-                                <p class="book-cover-eyebrow">Sweet Crumbs</p>
-                                <p class="book-cover-title">Easy<br />Baking</p>
-                                <p class="book-cover-sub">at home</p>
-                                <p class="book-cover-count">25 simple recipes</p>
-                            </div>
-                        </div>
-                        <p class="book-caption">36-page PDF · phone, tablet &amp; desktop</p>
-                        </div>
+                <p class="hero-lead" data-reveal>
+                    Say goodbye to flat cookies and sunken cakes. 25 simple, foolproof recipes with metric
+                    grams, cup measurements, and step-by-step troubleshooting guides for perfect home bakes
+                    every time.
+                </p>
 
-                        <span class="sprinkle sprinkle--1" aria-hidden="true"></span>
-                        <span class="sprinkle sprinkle--2" aria-hidden="true"></span>
-                        <span class="sprinkle sprinkle--3" aria-hidden="true"></span>
-                        <span class="sprinkle sprinkle--4" aria-hidden="true"></span>
-                        <span class="sprinkle sprinkle--5" aria-hidden="true"></span>
-                        <span class="sprinkle sprinkle--6" aria-hidden="true"></span>
-                    </div>
+                <ul class="chips" data-reveal>
+                    <li class="chip">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12.5 9.5 17 19 7.5" />
+                        </svg>
+                        25 Tested Recipes
+                    </li>
+                    <li class="chip">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 4v16" />
+                            <path d="M6 8h12" />
+                            <path d="M6 8 3 14h6z" />
+                            <path d="M18 8l-3 6h6z" />
+                        </svg>
+                        Grams &amp; Cups
+                    </li>
+                    <li class="chip">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14.5 4.5a4 4 0 0 0 5 5l-3 3-5-5 3-3z" />
+                            <path d="M11.5 7.5 4 15a2.5 2.5 0 0 0 3.5 3.5L15 11" />
+                        </svg>
+                        Troubleshooting Tips
+                    </li>
+                </ul>
+
+                <div class="hero-actions" data-reveal>
+                    <button class="btn btn-coffee btn-lg" type="button" data-open-checkout>
+                        Download Instant PDF
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h13" />
+                            <path d="m13 6 6 6-6 6" />
+                        </svg>
+                    </button>
+                    <a class="btn btn-outline btn-lg" href="#recipes">Preview Recipes</a>
                 </div>
 
-                <div class="hero-copy" data-reveal>
-                    <p class="eyebrow">Beginner-friendly ebook</p>
-                    <h1 id="hero-title">Easy baking, <em>without the guesswork</em>.</h1>
-                    <p class="hero-lead">
-                        25 foolproof recipes for cookies, cakes, breads and more — each one tested,
-                        weighed and written for a first-time baker.
-                    </p>
+                <p class="proof" data-reveal>
+                    <span class="stars" aria-hidden="true">★★★★★</span>
+                    <span class="sr-only">Rated 5 out of 5</span>
+                    Loved by 300+ beginner home bakers
+                </p>
+            </div>
+        </section>
 
-                    <div class="price-row">
-                        <span class="price-tag">$4.99</span>
-                        <span class="price-note">Instant PDF download · 36 pages</span>
+        <section class="cover-section" aria-label="The Sweet Crumbs ebook cover">
+            <div class="wrap">
+                <div class="book" data-reveal>
+                    <img class="book-photo" src="images/cover.jpg" width="880" height="1184"
+                        alt="Chocolate chip cookies piled in a linen-lined basket on dark wood" />
+                    <div class="book-content">
+                        <p class="book-brand">Sweet Crumbs</p>
+                        <p class="book-title">Easy Baking<br /><em>at Home</em></p>
+                        <span class="book-rule" aria-hidden="true"></span>
+                        <p class="book-sub">25 Simple Recipes for Cookies, Cakes, Breads &amp; More</p>
+                        <p class="book-foot">Homemade with Love<span>Complete Beginner Guide</span></p>
                     </div>
+                </div>
+            </div>
+        </section>
 
-                    <div class="hero-actions">
-                        <button class="btn btn-primary" type="button" data-open-checkout>Buy now on Gumroad</button>
-                        <a class="btn btn-ghost" href="#inside">See what's inside</a>
-                    </div>
+        <section class="section section--tint" id="inside" aria-labelledby="inside-title">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <p class="eyebrow">Designed for beginners</p>
+                    <h2 id="inside-title">Everything You Need to Succeed</h2>
+                    <p class="section-lead">No fancy bakery tools required. Just everyday home kitchen gear and clear
+                        instructions.</p>
+                </div>
 
-                    <ul class="trust-list">
-                        <li>25 tested recipes</li>
-                        <li>Cups <em>and</em> grams</li>
-                        <li>Download in seconds</li>
+                <div class="cards">
+                    <article class="card" data-reveal>
+                        <span class="icon-tile" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 3v7a2 2 0 0 0 4 0V3" />
+                                <path d="M9 10v11" />
+                                <path d="M16.5 3c-1.5 2-1.5 4.5 0 6.5V21" />
+                                <path d="M16.5 3c2 2 2 5.5 0 6.5" />
+                            </svg>
+                        </span>
+                        <h3>25 Foolproof Recipes</h3>
+                        <p>Curated collection spanning chewy cookies, moist cakes, quick breads, fudgy brownies, and
+                            buttery scones.</p>
+                    </article>
+
+                    <article class="card" data-reveal>
+                        <span class="icon-tile" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 4v16" />
+                                <path d="M6 8h12" />
+                                <path d="M6 8 3 14h6z" />
+                                <path d="M18 8l-3 6h6z" />
+                            </svg>
+                        </span>
+                        <h3>Dual Measurements</h3>
+                        <p>Every single ingredient includes both US customary cups and precise metric grams for
+                            accurate results.</p>
+                    </article>
+
+                    <article class="card" data-reveal>
+                        <span class="icon-tile" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14.5 4.5a4 4 0 0 0 5 5l-3 3-5-5 3-3z" />
+                                <path d="M11.5 7.5 4 15a2.5 2.5 0 0 0 3.5 3.5L15 11" />
+                            </svg>
+                        </span>
+                        <h3>Troubleshooting Guides</h3>
+                        <p>Learn <em>why</em> cookies spread too thin or cake centers sink, with quick fixes right
+                            beneath each recipe.</p>
+                    </article>
+
+                    <article class="card" data-reveal>
+                        <span class="icon-tile" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 9h14l-1.2 9.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5z" />
+                                <path d="M9 9V6.5a3 3 0 0 1 6 0V9" />
+                                <path d="M5 13h14" />
+                            </svg>
+                        </span>
+                        <h3>Pantry &amp; Equipment</h3>
+                        <p>Essential baking checklists, oven calibration tricks, and flour measuring best practices
+                            included.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="recipes" aria-labelledby="recipes-title">
+            <div class="wrap">
+                <div class="section-head section-head--start" data-reveal>
+                    <p class="eyebrow">Sneak peek</p>
+                    <h2 id="recipes-title">Featured Inside the Book</h2>
+                    <p class="section-lead">Here is a glimpse of the delicious, easy-to-follow recipes waiting for you
+                        inside the PDF.</p>
+                </div>
+
+                <div class="recipe-cards">
+                    <article class="recipe" data-reveal>
+                        <div class="recipe-media">
+                            <img src="images/cookies.jpg" width="1184" height="880" loading="lazy"
+                                alt="Chocolate chip cookie broken open showing a molten chocolate centre, on parchment" />
+                            <span class="recipe-badge">Cookies • Recipe 01</span>
+                        </div>
+                        <div class="recipe-body">
+                            <h3>Classic Chocolate Chip Cookies</h3>
+                            <p>Golden crisp edges with soft, chewy centers packed with rich chocolate chips.</p>
+                            <div class="recipe-meta">
+                                <span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="8.5" />
+                                        <path d="M12 7.5V12l3 2" />
+                                    </svg>
+                                    15 min prep
+                                </span>
+                                <span>12 cookies</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="recipe" data-reveal>
+                        <div class="recipe-media">
+                            <img src="images/brownies.jpg" width="1184" height="880" loading="lazy"
+                                alt="Stack of fudgy chocolate brownies with crackly tops and chocolate drizzle" />
+                            <span class="recipe-badge">Bars • Recipe 18</span>
+                        </div>
+                        <div class="recipe-body">
+                            <h3>Rich Fudgy Brownies</h3>
+                            <p>Decadent chocolate square bars with shiny crackly tops and dense, melt-in-your-mouth
+                                centers.</p>
+                            <div class="recipe-meta">
+                                <span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="8.5" />
+                                        <path d="M12 7.5V12l3 2" />
+                                    </svg>
+                                    15 min prep
+                                </span>
+                                <span>16 brownies</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="recipe" data-reveal>
+                        <div class="recipe-media">
+                            <img src="images/cake.jpg" width="1184" height="880" loading="lazy"
+                                alt="Two-layer chocolate cake with glossy drip and piped buttercream swirls" />
+                            <span class="recipe-badge">Cakes • Recipe 10</span>
+                        </div>
+                        <div class="recipe-body">
+                            <h3>Moist Chocolate Layer Cake</h3>
+                            <p>Tender, ultra-moist double-layer cake that comes together in a single bowl.</p>
+                            <div class="recipe-meta">
+                                <span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="8.5" />
+                                        <path d="M12 7.5V12l3 2" />
+                                    </svg>
+                                    20 min prep
+                                </span>
+                                <span>Two 9-inch layers</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--tint" aria-labelledby="toc-title">
+            <div class="wrap">
+                <div class="toc" data-reveal>
+                    <h2 id="toc-title">Full Table of Contents <span>(25 Recipes)</span></h2>
+                    <ul class="toc-chips">
+                        <li>Classic Choc Chip</li>
+                        <li>Oatmeal Raisin</li>
+                        <li>Peanut Butter Cookies</li>
+                        <li>Snickerdoodles</li>
+                        <li>Vanilla Cupcakes</li>
+                        <li>Lemon Loaf Cake</li>
+                        <li>Apple Cake</li>
+                        <li>Banana Bread</li>
+                        <li>Zucchini Bread</li>
+                        <li>Blueberry Muffins</li>
+                        <li>Lemon Bars</li>
+                        <li>Shortbread</li>
+                        <li>Classic Scones</li>
+                        <li class="toc-more">+ 12 More!</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <section class="section" id="inside" aria-labelledby="inside-title">
+        <section class="section" aria-labelledby="fix-title">
             <div class="wrap">
-                <div class="section-head" data-reveal>
-                    <p class="eyebrow">What's inside</p>
-                    <h2 class="section-title" id="inside-title">Everything a first-time baker needs</h2>
-                    <p class="section-lead">
-                        No fancy equipment, no hard-to-find ingredients — just clear method cards that
-                        tell you what to do, why it works, and how to fix it if it doesn't.
+                <div class="section-head section-head--start" data-reveal>
+                    <p class="eyebrow">No more guesswork</p>
+                    <h2 id="fix-title">Built-In Troubleshooting for Every Single Recipe</h2>
+                    <p class="section-lead">Ever wondered why your cookies turned out flat or your muffins came out
+                        dense? Each recipe page features a quick troubleshooting block to guide you to perfection.</p>
+                </div>
+
+                <div class="fix-panel" data-reveal>
+                    <p class="fix-label">
+                        <span class="fix-num" aria-hidden="true">1</span>
+                        Sample Troubleshooting Block (from E-Book)
                     </p>
-                </div>
-
-                <div class="feature-grid">
-                    <article class="feature-card" data-reveal>
-                        <span class="feature-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 6.5C10.5 5.3 8.4 4.8 5.5 4.8H4v14h1.5c2.9 0 5 .5 6.5 1.7" />
-                                <path d="M12 6.5c1.5-1.2 3.6-1.7 6.5-1.7H20v14h-1.5c-2.9 0-5 .5-6.5 1.7" />
-                                <path d="M12 6.5v14" />
-                            </svg>
-                        </span>
-                        <h3>25 tested recipes</h3>
-                        <p>Step-by-step guides for cookies, cupcakes, loaf cakes, breads and pastries.</p>
-                    </article>
-
-                    <article class="feature-card" data-reveal>
-                        <span class="feature-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 4v16" />
-                                <path d="M6.5 8h11" />
-                                <path d="M6.5 8 3.5 14h6z" />
-                                <path d="M17.5 8l-3 6h6z" />
-                            </svg>
-                        </span>
-                        <h3>Dual measurements</h3>
-                        <p>Every ingredient in US cups and in grams, so the result is repeatable either way.</p>
-                    </article>
-
-                    <article class="feature-card" data-reveal>
-                        <span class="feature-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="9" />
-                                <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7" />
-                                <path d="M12 17h.01" />
-                            </svg>
-                        </span>
-                        <h3>Troubleshooting tips</h3>
-                        <p>Fix flat cookies, sunken cakes and dry crumb before you bake — not after.</p>
-                    </article>
-
-                    <article class="feature-card" data-reveal>
-                        <span class="feature-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="13" r="7.5" />
-                                <path d="M12 13V9.5" />
-                                <path d="M9 3.5h6" />
-                                <path d="M18.3 6.7l1.2 1.2" />
-                            </svg>
-                        </span>
-                        <h3>Timing &amp; pan guides</h3>
-                        <p>Oven temperatures, pan swaps and doneness cues for every recipe in the book.</p>
-                    </article>
-
-                    <article class="feature-card" data-reveal>
-                        <span class="feature-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M8 6h12" />
-                                <path d="M8 12h12" />
-                                <path d="M8 18h12" />
-                                <path d="M4 6h.01" />
-                                <path d="M4 12h.01" />
-                                <path d="M4 18h.01" />
-                            </svg>
-                        </span>
-                        <h3>Pantry &amp; gear lists</h3>
-                        <p>A short shopping list and the five tools that cover all 25 recipes.</p>
-                    </article>
-
-                    <article class="feature-card" data-reveal>
-                        <span class="feature-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M7 8V4h10v4" />
-                                <rect x="4" y="8" width="16" height="7" rx="2" />
-                                <path d="M7 15h10v5H7z" />
-                            </svg>
-                        </span>
-                        <h3>Print-friendly layout</h3>
-                        <p>One recipe per spread, so you can print a page or prop up a tablet while you bake.</p>
-                    </article>
+                    <div class="fix-item">
+                        <p class="fix-problem">Problem: Flat, spread-out cookies</p>
+                        <p class="fix-cause">Cause/Fix: Butter was too soft or melted. Chill dough in the fridge for 30
+                            minutes before baking.</p>
+                    </div>
+                    <div class="fix-item">
+                        <p class="fix-problem">Problem: Dense, gummy cake center</p>
+                        <p class="fix-cause">Cause/Fix: Oven temperature was too low or flour was packed into the
+                            measuring cup. Always spoon flour &amp; level off.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="section section-alt" id="recipes" aria-labelledby="recipes-title">
+        <section class="section section--tint" id="reviews" aria-labelledby="reviews-title">
             <div class="wrap">
                 <div class="section-head" data-reveal>
-                    <p class="eyebrow">A taste of the book</p>
-                    <h2 class="section-title" id="recipes-title">Three recipes, start to finish</h2>
-                    <p class="section-lead">
-                        Every recipe is written the same way: an ingredients table, numbered steps,
-                        a make-ahead note and a fix-it line. Here's what that looks like.
-                    </p>
+                    <p class="eyebrow">Baker reviews</p>
+                    <h2 id="reviews-title">What First-Time Bakers Say</h2>
                 </div>
 
-                <div class="recipe-grid">
-                    <article class="recipe-card" data-reveal>
-                        <div class="recipe-meta">
-                            <span class="tag">Cookies</span>
-                            <span class="tag">30 min</span>
-                            <span class="tag">Makes 25</span>
-                        </div>
-                        <h3>Brown butter chocolate chip</h3>
-                        <p>Chewy centers, crisp edges, and no chilling required. The brown butter is the whole trick.</p>
-                        <p class="recipe-note">Full method, grams and pan guide on page 12.</p>
-                    </article>
-
-                    <article class="recipe-card" data-reveal>
-                        <div class="recipe-meta">
-                            <span class="tag">Loaf cake</span>
-                            <span class="tag">45 min</span>
-                            <span class="tag">9×5 pan</span>
-                        </div>
-                        <h3>Small-batch vanilla loaf</h3>
-                        <p>One bowl, no mixer. Sized for a single loaf so you're not baking for a crowd.</p>
-                        <p class="recipe-note">Full method, substitutions and storage on page 24.</p>
-                    </article>
-
-                    <article class="recipe-card" data-reveal>
-                        <div class="recipe-meta">
-                            <span class="tag">Bread</span>
-                            <span class="tag">2 hr</span>
-                            <span class="tag">No knead</span>
-                        </div>
-                        <h3>Weeknight focaccia</h3>
-                        <p>Same-day dough with pantry ingredients and a dimpled, olive-oiled crust.</p>
-                        <p class="recipe-note">Full method, timing cues and topping ideas on page 31.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="reviews" aria-labelledby="reviews-title">
-            <div class="wrap">
-                <div class="section-head" data-reveal>
-                    <p class="eyebrow">Reader notes</p>
-                    <h2 class="section-title" id="reviews-title">Baked by people who said they couldn't bake</h2>
-                </div>
-
-                <div class="quote-grid">
-                    <figure class="quote-card" data-reveal>
+                <div class="review-cards">
+                    <figure class="review" data-reveal>
                         <p class="stars" aria-hidden="true">★★★★★</p>
                         <span class="sr-only">Rated 5 out of 5</span>
-                        <blockquote class="quote-text">"The gram measurements finally made my cookies come out the same
-                            every time. I've made the brown butter ones four weekends in a row."</blockquote>
-                        <figcaption class="quote-author">Priya R. · home baker</figcaption>
+                        <blockquote>"The gram measurements finally made my cookies come out the same every time. I've made
+                            the chocolate chip ones four weekends in a row."</blockquote>
+                        <figcaption>Priya R. · home baker</figcaption>
                     </figure>
 
-                    <figure class="quote-card" data-reveal>
+                    <figure class="review" data-reveal>
                         <p class="stars" aria-hidden="true">★★★★★</p>
                         <span class="sr-only">Rated 5 out of 5</span>
-                        <blockquote class="quote-text">"I bought it for the loaf cake and stayed for the troubleshooting
-                            pages. It explains why things go wrong instead of just listing steps."</blockquote>
-                        <figcaption class="quote-author">Marcus T. · first-time baker</figcaption>
+                        <blockquote>"I bought it for the brownies and stayed for the troubleshooting pages. It explains
+                            why things go wrong instead of just listing steps."</blockquote>
+                        <figcaption>Marcus T. · first-time baker</figcaption>
                     </figure>
 
-                    <figure class="quote-card" data-reveal>
+                    <figure class="review" data-reveal>
                         <p class="stars" aria-hidden="true">★★★★★</p>
                         <span class="sr-only">Rated 5 out of 5</span>
-                        <blockquote class="quote-text">"Printed two pages and propped them on the counter. No scrolling
-                            with floury hands — that alone was worth $5."</blockquote>
-                        <figcaption class="quote-author">Elena V. · weekend baker</figcaption>
+                        <blockquote>"Printed two pages and propped them on the counter. No scrolling with floury hands —
+                            that alone was worth $5."</blockquote>
+                        <figcaption>Elena V. · weekend baker</figcaption>
                     </figure>
                 </div>
             </div>
         </section>
 
-        <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+        <section class="section" id="faq" aria-labelledby="faq-title">
             <div class="wrap">
                 <div class="section-head" data-reveal>
                     <p class="eyebrow">Questions</p>
-                    <h2 class="section-title" id="faq-title">Before you buy</h2>
+                    <h2 id="faq-title">Before You Buy</h2>
                 </div>
 
                 <div class="accordion" data-accordion>
@@ -343,8 +419,8 @@
                             data-accordion-panel inert>
                             <div class="accordion-inner">
                                 <p>It's a 36-page PDF that works on phones, tablets, laptops and e-readers. Your
-                                    download link arrives by email the moment Gumroad confirms payment — usually within a
-                                    minute.</p>
+                                    download link arrives by email the moment Gumroad confirms payment — usually within
+                                    a minute.</p>
                             </div>
                         </div>
                     </div>
@@ -413,8 +489,8 @@
                         <div class="accordion-panel" id="faq-panel-4" role="region" aria-labelledby="faq-trigger-4"
                             data-accordion-panel inert>
                             <div class="accordion-inner">
-                                <p>Print any pages you like for your own kitchen. The PDF is for personal use, so
-                                    please don't resell or republish it — send a friend the link instead.</p>
+                                <p>Print any pages you like for your own kitchen. The PDF is for personal use, so please
+                                    don't resell or republish it — send a friend the link instead.</p>
                             </div>
                         </div>
                     </div>
@@ -445,53 +521,32 @@
             </div>
         </section>
 
-        <section class="cta-band" aria-labelledby="cta-title">
+        <section class="final-cta" aria-labelledby="cta-title">
             <div class="wrap">
-                <div class="cta-inner" data-reveal>
-                    <p class="eyebrow eyebrow-light">Ready when you are</p>
-                    <h2 id="cta-title">Bake something good tonight</h2>
-                    <p>25 recipes, 36 pages, one download. Start with the cookies — they're the reason most people buy
-                        the book.</p>
-                    <div class="cta-actions">
-                        <button class="btn btn-primary" type="button" data-open-checkout>Get the ebook — $4.99</button>
-                        <a class="btn btn-ghost" href="#inside">What's inside</a>
-                    </div>
+                <div class="final-cta-inner" data-reveal>
+                    <p class="eyebrow eyebrow--cream">Ready when you are</p>
+                    <h2 id="cta-title">Bake Something Good Tonight</h2>
+                    <p>25 recipes, 36 pages, one instant download. Start with the chocolate chip cookies — they're the
+                        reason most people buy the book.</p>
+                    <button class="btn btn-cream btn-lg" type="button" data-open-checkout>
+                        Get the E-Book — $4.99
+                    </button>
+                    <p class="final-note">Instant PDF · secure checkout via Gumroad · 30-day refunds</p>
                 </div>
             </div>
         </section>
     </main>
 
     <footer class="site-footer">
-        <div class="wrap footer-grid">
-            <div class="footer-brand">
-                <a class="brand" href="#top">
-                    <span class="brand-mark" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 17h16" />
-                            <path d="M5 17a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3" />
-                            <path d="M8.5 10.5c0-1.6 1-2.1 1-3.7" />
-                            <path d="M12 9.5c0-1.7 1-2.2 1-3.9" />
-                            <path d="M15.5 10.5c0-1.6 1-2.1 1-3.7" />
-                        </svg>
-                    </span>
-                    <span class="brand-name">Sweet&nbsp;Crumbs</span>
-                </a>
-                <p>Easy baking at home — a beginner-friendly ebook by a home baker who burned a lot of cookies
-                    first.</p>
-            </div>
-
-            <nav class="footer-links" aria-label="Footer">
-                <a href="#inside">What's inside</a>
+        <div class="wrap footer-inner">
+            <p class="footer-brand">Sweet Crumbs</p>
+            <nav class="footer-nav" aria-label="Footer">
+                <a href="#inside">Inside</a>
                 <a href="#recipes">Recipes</a>
                 <a href="#reviews">Reviews</a>
                 <a href="#faq">FAQ</a>
             </nav>
-        </div>
-
-        <div class="wrap footer-bottom">
-            <p>© 2026 Sweet Crumbs. All rights reserved.</p>
-            <p>Instant PDF download · secure checkout via Gumroad</p>
+            <p class="footer-note">© 2026 Sweet Crumbs · Instant PDF download · Secure checkout via Gumroad</p>
         </div>
     </footer>
 
@@ -508,8 +563,8 @@
                 </svg>
             </button>
 
-            <p class="eyebrow">Checkout</p>
-            <h2 class="modal-title" id="checkout-title">Complete your purchase</h2>
+            <p class="pill pill--blush modal-pill">Checkout</p>
+            <h2 class="modal-title" id="checkout-title">Complete Your Purchase</h2>
             <p class="modal-text" id="checkout-desc">
                 You'll finish on Gumroad's secure checkout. Your PDF download link is emailed to you
                 the moment payment clears.
@@ -518,15 +573,15 @@
             <ul class="modal-list">
                 <li>Sweet Crumbs — Easy Baking at Home</li>
                 <li>36-page PDF · 25 tested recipes</li>
-                <li>Cups and grams on every ingredient</li>
+                <li>Grams and cups on every ingredient</li>
                 <li>Lifetime access, free updates</li>
             </ul>
 
             <div class="modal-actions">
-                <a class="btn btn-primary" href="https://gumroad.com" target="_blank" rel="noopener noreferrer">
+                <a class="btn btn-coffee" href="https://gumroad.com" target="_blank" rel="noopener noreferrer">
                     Continue to Gumroad — $4.99
                 </a>
-                <button class="btn btn-ghost" type="button" data-close-checkout>Not yet</button>
+                <button class="btn btn-outline" type="button" data-close-checkout>Not yet</button>
             </div>
 
             <p class="modal-foot">Secure payment via Gumroad · 30-day refunds</p>
