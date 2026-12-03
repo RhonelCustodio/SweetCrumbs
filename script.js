@@ -150,8 +150,10 @@
     function createMobileNav(context) {
         var name = 'mobile-nav';
         var doc = context.document;
+        var win = doc.defaultView;
         var toggle = doc.querySelector('[data-nav-toggle]');
         var menu = doc.querySelector('[data-mobile-menu]');
+        var desktop = null;
 
         if (!toggle || !menu) return noop(name);
 
@@ -178,11 +180,24 @@
             if (event.target.closest('a, button')) setOpen(false);
         }
 
+        // Tapping anywhere else on the page closes it too.
+        function onDocumentClick(event) {
+            if (!isOpen()) return;
+            if (menu.contains(event.target) || toggle.contains(event.target)) return;
+            setOpen(false);
+        }
+
         function onKeydown(event) {
             if (event.key === 'Escape' && isOpen()) {
                 setOpen(false);
                 toggle.focus();
             }
+        }
+
+        // The desktop breakpoint hides the toggle, so a menu left open would
+        // reappear by itself when the window shrinks back.
+        function onBreakpoint(event) {
+            if (event.matches) setOpen(false);
         }
 
         return {
@@ -191,12 +206,27 @@
                 toggle.addEventListener('click', onToggle);
                 menu.addEventListener('click', onMenuClick);
                 doc.addEventListener('keydown', onKeydown);
+                doc.addEventListener('click', onDocumentClick);
+
+                if (win && typeof win.matchMedia === 'function') {
+                    desktop = win.matchMedia('(min-width: 860px)');
+                    if (typeof desktop.addEventListener === 'function') {
+                        desktop.addEventListener('change', onBreakpoint);
+                    }
+                }
+
                 setOpen(false);
             },
             unmount: function () {
                 toggle.removeEventListener('click', onToggle);
                 menu.removeEventListener('click', onMenuClick);
                 doc.removeEventListener('keydown', onKeydown);
+                doc.removeEventListener('click', onDocumentClick);
+
+                if (desktop) {
+                    desktop.removeEventListener('change', onBreakpoint);
+                    desktop = null;
+                }
             }
         };
     }
@@ -313,8 +343,34 @@
             }
         }
 
+        function isRendered(element) {
+            return Boolean(
+                element &&
+                typeof element.getClientRects === 'function' &&
+                element.getClientRects().length > 0
+            );
+        }
+
+        function restoreFocus(target) {
+            if (!isRendered(target) || typeof target.focus !== 'function') return false;
+
+            target.focus({ preventScroll: true });
+            return doc.activeElement === target;
+        }
+
+        function hide() {
+            modal.setAttribute('hidden', '');
+        }
+
         function open(event) {
-            lastFocused = (event && event.currentTarget) || doc.activeElement;
+            // A second click while the dialog is open must not stack listeners.
+            if (!modal.hasAttribute('hidden')) return;
+
+            // The click is delegated to the document, so the opener is the
+            // closest button — not the document (event.currentTarget).
+            lastFocused =
+                (event && event.target && event.target.closest('[data-open-checkout]')) ||
+                doc.activeElement;
             modal.removeAttribute('hidden');
             doc.body.classList.add('has-modal');
 
@@ -325,14 +381,32 @@
         }
 
         function close() {
-            modal.setAttribute('hidden', '');
             doc.body.classList.remove('has-modal');
             doc.removeEventListener('keydown', onKeydown);
 
-            if (lastFocused && typeof lastFocused.focus === 'function') {
-                lastFocused.focus({ preventScroll: true });
+            // The opener can be gone by now (a link inside the mobile menu),
+            // so fall back to a visible one instead of dropping focus on <body>.
+            var target = lastFocused;
+            if (!isRendered(target)) {
+                target = Array.prototype.slice
+                    .call(doc.querySelectorAll('[data-open-checkout]'))
+                    .filter(isRendered)[0] || null;
             }
             lastFocused = null;
+
+            // Focus the opener while the dialog still exists; hiding it in the
+            // same task makes the browser reset focus to <body> afterwards.
+            if (!restoreFocus(target)) {
+                hide();
+                return;
+            }
+
+            var win = doc.defaultView;
+            if (win && typeof win.requestAnimationFrame === 'function') {
+                win.requestAnimationFrame(hide);
+            } else {
+                hide();
+            }
         }
 
         function onClick(event) {
@@ -359,6 +433,7 @@
                 doc.removeEventListener('click', onClick);
                 doc.removeEventListener('keydown', onKeydown);
                 doc.body.classList.remove('has-modal');
+                hide();
             }
         };
     }
