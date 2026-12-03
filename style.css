@@ -1156,3 +1156,463 @@ html.js [data-reveal].is-visible {
         transform: rotateY(-22deg) rotateX(4deg);
     }
 }
+
+/* 15. Decorative layering --------------------------------------------------
+   Texture and ornament sit on top of the base system: paper grain, an arch and
+   dashed ring behind the book, a peeking recipe-card prop, floating sprinkles,
+   ornamental section rules and card numerals. Everything here is aria-hidden or
+   purely visual, and none of it affects layout on small screens.
+   -------------------------------------------------------------------------- */
+
+/* Paper grain across the page (sits under the dialog, above the content). */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    pointer-events: none;
+    opacity: .32;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+
+/* Warm glow behind the hero. */
+.hero {
+    isolation: isolate;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(28rem 22rem at 14% 34%, rgba(230, 169, 107, .28), transparent 64%),
+        radial-gradient(24rem 18rem at 90% 4%, rgba(194, 96, 63, .15), transparent 66%);
+}
+
+/* Hero stage: arch, dashed ring, recipe-card prop and sprinkles. */
+.hero-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 30rem;
+    padding-block: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+.hero-arch,
+.hero-ring {
+    position: absolute;
+    pointer-events: none;
+}
+
+.hero-arch {
+    top: 5%;
+    bottom: 7%;
+    left: 50%;
+    width: min(72%, 18rem);
+    transform: translateX(-50%);
+    border: 1px solid rgba(194, 96, 63, .2);
+    border-radius: 999px 999px 26px 26px;
+    background: linear-gradient(180deg, rgba(230, 169, 107, .32), rgba(246, 238, 228, .12) 60%, rgba(255, 255, 255, 0));
+}
+
+.hero-ring {
+    top: 50%;
+    left: 50%;
+    width: min(94%, 23rem);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 1px dashed rgba(194, 96, 63, .22);
+    border-radius: 50%;
+}
+
+.hero-paper {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: -1%;
+    width: 44%;
+    max-width: 10.5rem;
+    padding: 1.35rem .85rem .85rem;
+    transform: rotate(7deg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: linear-gradient(180deg, #fffefb, #fdf7ee);
+    box-shadow: 0 18px 34px -24px rgba(58, 40, 32, .6);
+    font-size: .6rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    pointer-events: none;
+}
+
+.paper-tape {
+    position: absolute;
+    top: -.45rem;
+    left: 50%;
+    width: 2.6rem;
+    height: 1.1rem;
+    transform: translateX(-50%) rotate(-3deg);
+    border-inline: 1px dashed rgba(255, 255, 255, .6);
+    border-radius: 1px;
+    background: rgba(230, 169, 107, .55);
+}
+
+.paper-kicker {
+    margin-bottom: .3rem;
+    font-size: .52rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.paper-title {
+    margin-bottom: .55rem;
+    font-family: var(--font-display);
+    font-size: .8rem;
+    line-height: 1.15;
+    color: var(--ink);
+}
+
+.paper-line {
+    display: block;
+    height: 1px;
+    margin-bottom: .38rem;
+    background: rgba(138, 118, 112, .28);
+}
+
+.paper-line--short {
+    width: 62%;
+}
+
+.paper-foot {
+    margin-top: .5rem;
+    padding-top: .4rem;
+    border-top: 1px dotted rgba(138, 118, 112, .4);
+    font-size: .5rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.book-scene {
+    position: relative;
+    z-index: 2;
+}
+
+.sprinkle {
+    position: absolute;
+    z-index: 3;
+    width: .62rem;
+    height: .18rem;
+    border-radius: 999px;
+    background: var(--caramel);
+    transform: rotate(var(--r, 0deg));
+    box-shadow: 0 1px 2px rgba(58, 40, 32, .16);
+    animation: drift 6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.sprinkle--1 {
+    top: 9%;
+    left: 7%;
+    --r: 24deg;
+    background: var(--caramel);
+}
+
+.sprinkle--2 {
+    top: 24%;
+    right: 11%;
+    --r: -38deg;
+    background: var(--accent);
+    animation-delay: -1.6s;
+}
+
+.sprinkle--3 {
+    bottom: 26%;
+    left: 3%;
+    --r: 62deg;
+    background: #879a78;
+    animation-delay: -3.2s;
+}
+
+.sprinkle--4 {
+    bottom: 11%;
+    right: 6%;
+    --r: -18deg;
+    background: var(--caramel);
+    animation-delay: -4.4s;
+}
+
+.sprinkle--5 {
+    top: 54%;
+    left: 0;
+    --r: -52deg;
+    background: var(--accent);
+    animation-delay: -2.4s;
+}
+
+.sprinkle--6 {
+    top: 4%;
+    right: 29%;
+    --r: 12deg;
+    background: #879a78;
+    animation-delay: -5.5s;
+}
+
+@keyframes drift {
+    from {
+        transform: rotate(var(--r, 0deg)) translateY(0);
+    }
+
+    to {
+        transform: rotate(var(--r, 0deg)) translateY(-7px);
+    }
+}
+
+/* Ornamented section headers. */
+.section-head .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .8rem;
+}
+
+.section-head .eyebrow::before,
+.section-head .eyebrow::after {
+    content: "";
+    width: 2.4rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(194, 96, 63, .65));
+}
+
+.section-head .eyebrow::after {
+    transform: scaleX(-1);
+}
+
+.section-head .section-title {
+    margin-bottom: 1.1rem;
+}
+
+.section-head .section-title::after {
+    content: "";
+    display: block;
+    width: 3.6rem;
+    height: 2px;
+    margin: .85rem auto 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent) 22%, var(--caramel) 78%, transparent);
+}
+
+/* Dotted weave on alternating sections. */
+.section-alt {
+    background-image:
+        radial-gradient(rgba(194, 96, 63, .08) 1.1px, transparent 1.4px),
+        linear-gradient(180deg, rgba(246, 238, 228, .85), rgba(246, 238, 228, .35));
+    background-size: 18px 18px, auto;
+    background-repeat: repeat, no-repeat;
+}
+
+/* Ghost numerals and a gradient hairline on feature cards. */
+.feature-grid {
+    counter-reset: feature;
+}
+
+.feature-card {
+    counter-increment: feature;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    opacity: .6;
+    background: linear-gradient(90deg, var(--caramel), var(--accent) 55%, transparent);
+    transition: opacity .25s var(--ease);
+}
+
+.feature-card::after {
+    content: "0" counter(feature);
+    position: absolute;
+    top: .5rem;
+    right: 1rem;
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.05em;
+    color: rgba(194, 96, 63, .10);
+    pointer-events: none;
+}
+
+.feature-card:hover::before {
+    opacity: 1;
+}
+
+.feature-icon {
+    transition: transform .3s var(--ease);
+}
+
+.feature-card:hover .feature-icon {
+    transform: rotate(-6deg) scale(1.06);
+}
+
+/* Cropped dashed "plate" ring on recipe cards. */
+.recipe-card::after {
+    content: "";
+    position: absolute;
+    right: -2.6rem;
+    bottom: -2.6rem;
+    width: 7.5rem;
+    height: 7.5rem;
+    border: 1px dashed rgba(194, 96, 63, .22);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Oversized quotation mark on review cards. */
+.quote-card {
+    position: relative;
+    padding: 2rem 1.6rem 1.6rem;
+}
+
+.quote-card::before {
+    content: "“";
+    position: absolute;
+    top: .5rem;
+    left: 1.3rem;
+    font-family: var(--font-display);
+    font-size: 3.8rem;
+    line-height: 1;
+    color: rgba(194, 96, 63, .22);
+}
+
+.quote-text {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--ink-soft);
+}
+
+/* Invitation band: dot pattern and concentric corner rings. */
+.cta-inner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .7;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(253, 247, 240, .14) 1px, transparent 1.4px);
+    background-size: 14px 14px;
+}
+
+.cta-inner::after {
+    content: "";
+    position: absolute;
+    top: -6rem;
+    right: -6rem;
+    width: 16rem;
+    height: 16rem;
+    border: 1px solid rgba(230, 169, 107, .24);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2.6rem rgba(230, 169, 107, .06), 0 0 0 5.4rem rgba(230, 169, 107, .04);
+    pointer-events: none;
+}
+
+.cta-inner > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Hand-drawn underline under the headline. */
+.hero-copy h1 em {
+    padding-bottom: .06em;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8c30-6 60-6 92 0s70 6 104 0' fill='none' stroke='%23e6a96b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% .32em;
+}
+
+/* Cover details: inner rule, eyebrow hairline and spine bands. */
+.book-cover::before {
+    content: "";
+    position: absolute;
+    inset: .72rem .7rem .72rem .95rem;
+    border: 1px solid rgba(194, 96, 63, .3);
+    border-radius: 3px;
+    pointer-events: none;
+}
+
+.book-cover-eyebrow {
+    position: relative;
+    padding-bottom: .55rem;
+}
+
+.book-cover-eyebrow::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 1.5rem;
+    height: 1px;
+    transform: translateX(-50%);
+    background: rgba(194, 96, 63, .5);
+}
+
+.book-spine::before,
+.book-spine::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, .3);
+}
+
+.book-spine::before {
+    top: 12%;
+}
+
+.book-spine::after {
+    bottom: 12%;
+}
+
+/* Light sheen across primary buttons. */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    transform: skewX(-18deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .38), transparent);
+    transition: left .55s var(--ease);
+    pointer-events: none;
+}
+
+.btn-primary:hover::after {
+    left: 120%;
+}
+
+@media (max-width: 639px) {
+    .hero-paper {
+        display: none;
+    }
+}
+
+@media (max-width: 499px) {
+    .sprinkle {
+        display: none;
+    }
+}
