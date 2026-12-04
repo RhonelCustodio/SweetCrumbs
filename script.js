@@ -5,12 +5,13 @@
 
    - Single responsibility
      Each behaviour does exactly one job: revealing sections, tracking the sticky
-     header, toggling the mobile menu, running the accordion, or opening the
-     checkout dialog. Nothing reaches into another behaviour's DOM.
+     header, toggling the mobile menu, running the accordion, opening a dialog,
+     pointing the buy button at a package, keeping the mobile buy bar reachable,
+     or posting a sample signup. Nothing reaches into another behaviour's DOM.
 
    - Open / closed
      `createApp` boots whatever behaviour factories it is given. A new behaviour
-     is a new file/section, not an edit to the boot code or to its siblings.
+     is a new factory, not an edit to the boot code or to its siblings.
 
    - Liskov substitution
      Every behaviour implements the same contract: `{ name, mount(), unmount() }`.
@@ -27,6 +28,28 @@
    ========================================================================== */
 (function () {
     'use strict';
+
+    /* ----------------------------------------------------------------------
+       Settings — the one place to change what the page sells and where it
+       sends people. Empty values are safe defaults: the page then falls back
+       to its static links and hides the parts that need live data.
+       ---------------------------------------------------------------------- */
+    var CONFIG = {
+        // Gumroad product permalink, e.g. 'https://yourname.gumroad.com/l/sweetcrumbs'.
+        // When set, "Continue to Gumroad" opens that product's checkout overlay.
+        checkoutUrl: '',
+
+        // Permalink for the bundle (PDF + printable recipe cards). When set the
+        // dialog offers both packages; when empty the bundle stays hidden.
+        bundleUrl: '',
+
+        // Form endpoint (Formspree, Buttondown, Loops, …) for the free sample
+        // email. When empty the sample section only offers the direct download.
+        sampleEndpoint: '',
+
+        // Real buyers in the last 7 days. 0 keeps the live badge hidden.
+        buyersThisWeek: 0
+    };
 
     var FOCUSABLE = [
         'a[href]',
@@ -296,12 +319,13 @@
     }
 
     /* ----------------------------------------------------------------------
-       Checkout dialog — one job: open a modal, trap focus, close cleanly.
+       Dialog — one job: open a modal, trap focus, close cleanly. Shared by
+       every dialog so the open/close contract cannot drift between them.
        ---------------------------------------------------------------------- */
-    function createCheckoutModal(context) {
-        var name = 'checkout-modal';
+    function createDialog(context, options) {
+        var name = options.name;
         var doc = context.document;
-        var modal = doc.querySelector('[data-checkout-modal]');
+        var modal = doc.querySelector(options.root);
         var dialog = modal && modal.querySelector('[data-dialog]');
 
         if (!modal || !dialog) return noop(name);
@@ -314,6 +338,25 @@
                 .filter(function (element) {
                     return element.getClientRects().length > 0;
                 });
+        }
+
+        function isRendered(element) {
+            return Boolean(
+                element &&
+                typeof element.getClientRects === 'function' &&
+                element.getClientRects().length > 0
+            );
+        }
+
+        function restoreFocus(target) {
+            if (!isRendered(target) || typeof target.focus !== 'function') return false;
+
+            target.focus({ preventScroll: true });
+            return doc.activeElement === target;
+        }
+
+        function hide() {
+            modal.setAttribute('hidden', '');
         }
 
         function onKeydown(event) {
@@ -343,34 +386,18 @@
             }
         }
 
-        function isRendered(element) {
-            return Boolean(
-                element &&
-                typeof element.getClientRects === 'function' &&
-                element.getClientRects().length > 0
-            );
-        }
-
-        function restoreFocus(target) {
-            if (!isRendered(target) || typeof target.focus !== 'function') return false;
-
-            target.focus({ preventScroll: true });
-            return doc.activeElement === target;
-        }
-
-        function hide() {
-            modal.setAttribute('hidden', '');
-        }
-
         function open(event) {
             // A second click while the dialog is open must not stack listeners.
             if (!modal.hasAttribute('hidden')) return;
 
             // The click is delegated to the document, so the opener is the
-            // closest button — not the document (event.currentTarget).
+            // closest trigger — not the document (event.currentTarget).
             lastFocused =
-                (event && event.target && event.target.closest('[data-open-checkout]')) ||
+                (event && event.target && event.target.closest(options.open)) ||
                 doc.activeElement;
+
+            if (typeof options.beforeOpen === 'function') options.beforeOpen(modal);
+
             modal.removeAttribute('hidden');
             doc.body.classList.add('has-modal');
 
@@ -389,7 +416,7 @@
             var target = lastFocused;
             if (!isRendered(target)) {
                 target = Array.prototype.slice
-                    .call(doc.querySelectorAll('[data-open-checkout]'))
+                    .call(doc.querySelectorAll(options.open))
                     .filter(isRendered)[0] || null;
             }
             lastFocused = null;
@@ -410,14 +437,14 @@
         }
 
         function onClick(event) {
-            var opener = event.target.closest('[data-open-checkout]');
+            var opener = event.target.closest(options.open);
             if (opener) {
                 event.preventDefault();
                 open(event);
                 return;
             }
 
-            var closer = event.target.closest('[data-close-checkout]');
+            var closer = event.target.closest(options.close);
             if (closer) {
                 event.preventDefault();
                 close();
@@ -434,6 +461,240 @@
                 doc.removeEventListener('keydown', onKeydown);
                 doc.body.classList.remove('has-modal');
                 hide();
+            }
+        };
+    }
+
+    /* ----------------------------------------------------------------------
+       Checkout dialog — one job: open the checkout dialog.
+       ---------------------------------------------------------------------- */
+    function createCheckoutModal(context) {
+        return createDialog(context, {
+            name: 'checkout-modal',
+            root: '[data-checkout-modal]',
+            open: '[data-open-checkout]',
+            close: '[data-close-checkout]'
+        });
+    }
+
+    /* ----------------------------------------------------------------------
+       Checkout packages — one job: point the buy button at the chosen plan.
+       ---------------------------------------------------------------------- */
+    function createCheckoutPlans(context) {
+        var name = 'checkout-plans';
+        var doc = context.document;
+        var plans = doc.querySelector('[data-bundle]');
+        var link = doc.querySelector('[data-checkout-link]');
+        var label = doc.querySelector('[data-checkout-label]');
+
+        if (!plans || !link || !label) return noop(name);
+
+        var options = Array.prototype.slice.call(plans.querySelectorAll('[data-plan]'));
+
+        // Gumroad opens its payment overlay when the permalink asks for it.
+        function urlFor(plan) {
+            var base = plan === 'bundle' && CONFIG.bundleUrl ? CONFIG.bundleUrl : CONFIG.checkoutUrl;
+            if (!base) return null;
+
+            return base + (base.indexOf('?') === -1 ? '?' : '&') + 'wanted=true';
+        }
+
+        function select(plan) {
+            var chosen = plan === 'bundle' && CONFIG.bundleUrl ? 'bundle' : 'book';
+            var price = '$4.99';
+
+            options.forEach(function (option) {
+                var isChosen = option.getAttribute('data-plan') === chosen;
+                option.setAttribute('aria-pressed', String(isChosen));
+
+                if (isChosen && option.getAttribute('data-price')) {
+                    price = option.getAttribute('data-price');
+                }
+            });
+
+            var url = urlFor(chosen);
+            if (url) link.href = url;
+
+            label.textContent = 'Continue to Gumroad — ' + price;
+        }
+
+        function onClick(event) {
+            var option = event.target.closest('[data-plan]');
+            if (!option) return;
+            select(option.getAttribute('data-plan'));
+        }
+
+        return {
+            name: name,
+            mount: function () {
+                // The bundle needs its own permalink before it can be offered.
+                if (!CONFIG.bundleUrl) {
+                    plans.setAttribute('hidden', '');
+                    select('book');
+                    return;
+                }
+
+                plans.removeAttribute('hidden');
+                plans.addEventListener('click', onClick);
+                select('book');
+            },
+            unmount: function () {
+                plans.removeEventListener('click', onClick);
+            }
+        };
+    }
+
+    /* ----------------------------------------------------------------------
+       Sticky buy bar — one job: keep the price reachable while scrolling on
+       small screens, where the header CTA has left the viewport.
+       ---------------------------------------------------------------------- */
+    function createBuyBar(context) {
+        var name = 'buy-bar';
+        var doc = context.document;
+        var win = doc.defaultView;
+        var bar = doc.querySelector('[data-buy-bar]');
+        var hero = doc.querySelector('#top');
+
+        if (!bar || !hero || !win || typeof win.matchMedia !== 'function') return noop(name);
+
+        var compact = win.matchMedia('(max-width: 859px)');
+        var ticking = false;
+        var shown = false;
+
+        function apply() {
+            var passed = hero.getBoundingClientRect().bottom < 0;
+            var next = compact.matches && passed;
+
+            if (next === shown) return;
+            shown = next;
+
+            if (next) {
+                bar.removeAttribute('hidden');
+            } else {
+                bar.setAttribute('hidden', '');
+            }
+
+            doc.body.classList.toggle('has-buy-bar', next);
+        }
+
+        function onScroll() {
+            if (ticking) return;
+            ticking = true;
+
+            win.requestAnimationFrame(function () {
+                ticking = false;
+                apply();
+            });
+        }
+
+        return {
+            name: name,
+            mount: function () {
+                apply();
+                win.addEventListener('scroll', onScroll, { passive: true });
+                win.addEventListener('resize', onScroll, { passive: true });
+
+                if (typeof compact.addEventListener === 'function') {
+                    compact.addEventListener('change', onScroll);
+                }
+            },
+            unmount: function () {
+                win.removeEventListener('scroll', onScroll);
+                win.removeEventListener('resize', onScroll);
+
+                if (typeof compact.removeEventListener === 'function') {
+                    compact.removeEventListener('change', onScroll);
+                }
+
+                bar.setAttribute('hidden', '');
+                doc.body.classList.remove('has-buy-bar');
+            }
+        };
+    }
+
+    /* ----------------------------------------------------------------------
+       Live buyers badge — one job: show this week's real buyer count, and
+       stay hidden until CONFIG.buyersThisWeek is set.
+       ---------------------------------------------------------------------- */
+    function createBuyersBadge(context) {
+        var name = 'buyers-badge';
+        var doc = context.document;
+        var badge = doc.querySelector('[data-buyers]');
+        var text = badge && badge.querySelector('[data-buyers-text]');
+        var count = Math.max(0, Number(CONFIG.buyersThisWeek) || 0);
+
+        if (!badge || !text || count < 1) return noop(name);
+
+        text.textContent = count + (count === 1 ? ' baker bought this week' : ' bakers bought this week');
+
+        return {
+            name: name,
+            mount: function () {
+                badge.removeAttribute('hidden');
+            },
+            unmount: function () {
+                badge.setAttribute('hidden', '');
+            }
+        };
+    }
+
+    /* ----------------------------------------------------------------------
+       Sample signup — one job: post an email address to the newsletter form
+       endpoint, and stay hidden until CONFIG.sampleEndpoint is set.
+       ---------------------------------------------------------------------- */
+    function createSampleForm(context) {
+        var name = 'sample-form';
+        var doc = context.document;
+        var form = doc.querySelector('[data-sample-form]');
+        var status = form && form.querySelector('[data-sample-status]');
+
+        if (!form || !status || !CONFIG.sampleEndpoint) return noop(name);
+
+        function onSubmit(event) {
+            event.preventDefault();
+
+            var field = form.querySelector('input[type="email"]');
+            if (!field) return;
+
+            if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
+
+            var email = field.value.trim();
+            var button = form.querySelector('button[type="submit"]');
+
+            if (button) button.disabled = true;
+            status.removeAttribute('data-state');
+            status.textContent = 'Sending…';
+
+            fetch(CONFIG.sampleEndpoint, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ email: email, source: 'sweet-crumbs-free-sample' })
+            }).then(function (response) {
+                if (!response.ok) throw new Error('Signup failed: ' + response.status);
+
+                form.reset();
+                status.setAttribute('data-state', 'ok');
+                status.textContent = 'Sent — check ' + email + ' for your sample PDF.';
+            }).catch(function () {
+                status.setAttribute('data-state', 'error');
+                status.textContent = "That didn't send. Try again, or use the download link above.";
+            }).then(function () {
+                if (button) button.disabled = false;
+            });
+        }
+
+        return {
+            name: name,
+            mount: function () {
+                form.removeAttribute('hidden');
+                form.addEventListener('submit', onSubmit);
+            },
+            unmount: function () {
+                form.removeEventListener('submit', onSubmit);
+                form.setAttribute('hidden', '');
             }
         };
     }
@@ -485,7 +746,11 @@
         createHeaderState,
         createMobileNav,
         createAccordion,
-        createCheckoutModal
+        createCheckoutModal,
+        createCheckoutPlans,
+        createBuyBar,
+        createBuyersBadge,
+        createSampleForm
     ]);
 
     if (doc.readyState === 'loading') {
@@ -498,12 +763,18 @@
 
     // Exposed for reuse and for adding behaviours without touching this file.
     context.window.SweetCrumbs = {
+        config: CONFIG,
         createApp: createApp,
         createScrollReveal: createScrollReveal,
         createHeaderState: createHeaderState,
         createMobileNav: createMobileNav,
         createAccordion: createAccordion,
+        createDialog: createDialog,
         createCheckoutModal: createCheckoutModal,
+        createCheckoutPlans: createCheckoutPlans,
+        createBuyBar: createBuyBar,
+        createBuyersBadge: createBuyersBadge,
+        createSampleForm: createSampleForm,
         app: app
     };
 })();

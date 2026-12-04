@@ -20,7 +20,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lato:wght@300;400;700&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=6" />
 </head>
 
 <body>
@@ -60,6 +60,7 @@
             <a href="#recipes">Recipes</a>
             <a href="#reviews">Reviews</a>
             <a href="#faq">FAQ</a>
+            <a href="#sample">Free sample</a>
             <button class="btn btn-coffee" type="button" data-open-checkout>Get E-Book — $4.99</button>
         </div>
     </header>
@@ -127,12 +128,17 @@
                         </svg>
                     </button>
                     <a class="btn btn-outline btn-lg" href="#recipes">Preview Recipes</a>
+                    <a class="hero-sample" href="#sample">or start with 2 free recipes</a>
                 </div>
 
                 <p class="proof" data-reveal>
                     <span class="stars" aria-hidden="true">★★★★★</span>
                     <span class="sr-only">Rated 5 out of 5</span>
                     Loved by 300+ beginner home bakers
+                    <span class="buyers" data-buyers hidden>
+                        <span class="buyers-pulse" aria-hidden="true"></span>
+                        <span data-buyers-text></span>
+                    </span>
                 </p>
             </div>
         </section>
@@ -358,6 +364,45 @@
             </div>
         </section>
 
+        <section class="section" id="sample" aria-labelledby="sample-title">
+            <div class="wrap">
+                <div class="sample" data-reveal>
+                    <p class="eyebrow">Try before you buy</p>
+                    <h2 id="sample-title">Two Full Recipes, Completely Free</h2>
+                    <p class="sample-lead">Not ready to buy? Download two complete recipes from the book — Classic
+                        Chocolate Chip Cookies and Rich Fudgy Brownies — with the same grams-and-cups measurements,
+                        method steps and troubleshooting notes you get inside the full PDF.</p>
+                    <ul class="sample-list">
+                        <li>Full ingredient list and method — not a teaser page</li>
+                        <li>US cups, spoons, grams and millilitres on every line</li>
+                        <li>The same troubleshooting notes as the e-book</li>
+                        <li>No payment and no signup required</li>
+                    </ul>
+                    <div class="sample-actions">
+                        <a class="btn btn-coffee btn-lg" href="downloads/sweet-crumbs-sample.pdf" download>
+                            Download the Free Sample PDF
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 4v11" />
+                                <path d="m7.5 10.5 4.5 4.5 4.5-4.5" />
+                                <path d="M5 20h14" />
+                            </svg>
+                        </a>
+                        <a class="btn btn-outline btn-lg" href="#recipes">See what's inside the book</a>
+                    </div>
+                    <form class="sample-form" data-sample-form hidden novalidate>
+                        <p class="sample-form-title">Prefer it in your inbox?</p>
+                        <label class="sample-label" for="sample-email">Email address</label>
+                        <input class="sample-input" id="sample-email" name="email" type="email" inputmode="email"
+                            autocomplete="email" placeholder="you@example.com" required />
+                        <button class="btn btn-coffee" type="submit">Email me the sample</button>
+                        <p class="sample-status" data-sample-status role="status" aria-live="polite"></p>
+                        <p class="sample-fine">One email with the sample PDF. Unsubscribe any time.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
         <section class="section section--tint" id="reviews" aria-labelledby="reviews-title">
             <div class="wrap">
                 <div class="section-head" data-reveal>
@@ -537,6 +582,16 @@
         </section>
     </main>
 
+    <div class="buy-bar" data-buy-bar hidden>
+        <div class="wrap buy-bar-inner">
+            <p class="buy-bar-copy">
+                <span class="buy-bar-title">Sweet Crumbs E-Book</span>
+                <span class="buy-bar-meta">Instant PDF · $4.99</span>
+            </p>
+            <button class="btn btn-coffee buy-bar-btn" type="button" data-open-checkout>Get E-Book</button>
+        </div>
+    </div>
+
     <footer class="site-footer">
         <div class="wrap footer-inner">
             <p class="footer-brand">Sweet Crumbs</p>
@@ -544,6 +599,7 @@
                 <a href="#inside">Inside</a>
                 <a href="#recipes">Recipes</a>
                 <a href="#reviews">Reviews</a>
+                <a href="#sample">Free sample</a>
                 <a href="#faq">FAQ</a>
             </nav>
             <p class="footer-note">© 2026 Sweet Crumbs · Instant PDF download · Secure checkout via Gumroad</p>
@@ -577,9 +633,22 @@
                 <li>Lifetime access, free updates</li>
             </ul>
 
+            <div class="plans" data-bundle hidden aria-label="Choose your package">
+                <button class="plan" type="button" data-plan="book" data-price="$4.99" aria-pressed="true">
+                    <span class="plan-name">E-Book (PDF)</span>
+                    <span class="plan-price">$4.99</span>
+                </button>
+                <button class="plan" type="button" data-plan="bundle" data-price="$7.99" aria-pressed="false">
+                    <span class="plan-badge">Best value</span>
+                    <span class="plan-name">E-Book + printable recipe cards</span>
+                    <span class="plan-price">$7.99</span>
+                </button>
+            </div>
+
             <div class="modal-actions">
-                <a class="btn btn-coffee" href="https://gumroad.com" target="_blank" rel="noopener noreferrer">
-                    Continue to Gumroad — $4.99
+                <a class="btn btn-coffee" href="https://gumroad.com" target="_blank" rel="noopener noreferrer"
+                    data-checkout-link>
+                    <span data-checkout-label>Continue to Gumroad — $4.99</span>
                 </a>
                 <button class="btn btn-outline" type="button" data-close-checkout>Not yet</button>
             </div>
@@ -588,7 +657,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=5" defer></script>
+    <script src="script.js?v=6" defer></script>
 </body>
 
 </html>

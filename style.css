@@ -1285,6 +1285,316 @@ p {
     text-align: center;
 }
 
+/* 17. Conversion additions ------------------------------------------------ */
+
+/* Sticky mobile buy bar */
+.buy-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 70;
+    padding-block: .7rem;
+    padding-bottom: calc(.7rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    background: rgba(252, 248, 242, .96);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 -16px 30px -26px rgba(80, 52, 26, .55);
+}
+
+.buy-bar[hidden] {
+    display: none;
+}
+
+.buy-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+}
+
+.buy-bar-copy {
+    display: grid;
+    gap: .1rem;
+    line-height: 1.35;
+}
+
+.buy-bar-title {
+    font-family: var(--font-display);
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.buy-bar-meta {
+    font-size: .74rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.buy-bar-btn {
+    flex: none;
+    padding: .7rem 1rem;
+    border-radius: 999px;
+    font-size: .82rem;
+    white-space: nowrap;
+}
+
+body.has-buy-bar {
+    padding-bottom: 4.9rem;
+}
+
+/* The dialog sits above the bar, so showing both would double the CTA. */
+body.has-modal .buy-bar {
+    display: none;
+}
+
+@media (min-width: 860px) {
+    .buy-bar {
+        display: none;
+    }
+
+    body.has-buy-bar {
+        padding-bottom: 0;
+    }
+}
+
+/* Live buyers badge */
+.buyers {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .3rem .65rem;
+    border-radius: 999px;
+    background: var(--blush);
+    color: var(--blush-ink);
+    font-size: .74rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.buyers[hidden] {
+    display: none;
+}
+
+.buyers-pulse {
+    width: .42rem;
+    height: .42rem;
+    border-radius: 50%;
+    background: #3f8f5f;
+    animation: livePulse 2.4s var(--ease) infinite;
+}
+
+/* Free sample section */
+.hero-sample {
+    font-size: .86rem;
+    font-weight: 600;
+    color: var(--coffee-dark);
+    text-underline-offset: 3px;
+}
+
+.hero-sample:hover {
+    color: var(--coffee);
+}
+
+.sample {
+    display: grid;
+    gap: 1rem;
+    max-width: 46rem;
+    margin-inline: auto;
+    padding: clamp(1.75rem, 5vw, 2.85rem);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: 0 26px 50px -44px rgba(80, 52, 26, .8);
+    text-align: center;
+}
+
+.sample h2 {
+    margin: .6rem 0 .95rem;
+    font-size: clamp(1.55rem, 4.4vw, 2.25rem);
+    letter-spacing: -.015em;
+}
+
+.sample-lead {
+    max-width: 36rem;
+    margin-inline: auto;
+    font-size: .96rem;
+    line-height: 1.78;
+    color: var(--body);
+}
+
+.sample-list {
+    display: grid;
+    gap: .5rem;
+    justify-items: start;
+    max-width: 30rem;
+    margin: 1.4rem auto 0;
+    padding: 0;
+    font-size: .9rem;
+    line-height: 1.6;
+    text-align: left;
+    color: var(--ink-soft);
+    list-style: none;
+}
+
+.sample-list li {
+    display: flex;
+    gap: .55rem;
+}
+
+.sample-list li::before {
+    content: "✓";
+    flex: none;
+    font-weight: 700;
+    color: var(--coffee);
+}
+
+.sample-actions {
+    display: grid;
+    gap: .65rem;
+    justify-items: center;
+    margin-top: 1.75rem;
+}
+
+.sample-form {
+    display: grid;
+    gap: .55rem;
+    margin-top: 1.6rem;
+    padding: 1.15rem clamp(1rem, 3vw, 1.4rem);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fdf8f2;
+    text-align: left;
+}
+
+.sample-form[hidden] {
+    display: none;
+}
+
+.sample-form-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.sample-label {
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+}
+
+.sample-input {
+    width: 100%;
+    padding: .78rem .9rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    font: inherit;
+    font-size: .95rem;
+    color: var(--ink);
+}
+
+.sample-status {
+    min-height: 1.2em;
+    font-size: .82rem;
+    line-height: 1.5;
+    color: var(--coffee-dark);
+}
+
+.sample-status[data-state="error"] {
+    color: #a83f2a;
+}
+
+.sample-fine {
+    font-size: .75rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+/* Package choice inside the checkout dialog */
+.plans {
+    display: grid;
+    gap: .55rem;
+    margin-bottom: 1.2rem;
+}
+
+.plans[hidden] {
+    display: none;
+}
+
+.plan {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    width: 100%;
+    padding: .85rem .95rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fdf8f2;
+    cursor: pointer;
+    transition: border-color .2s var(--ease), background-color .2s var(--ease);
+}
+
+.plan:hover {
+    border-color: rgba(155, 103, 51, .45);
+}
+
+.plan[aria-pressed="true"] {
+    border-color: var(--coffee);
+    background: var(--blush);
+    box-shadow: inset 0 0 0 1px rgba(155, 103, 51, .55);
+}
+
+.plan-name {
+    font-size: .87rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+    text-align: left;
+}
+
+.plan-price {
+    margin-left: auto;
+    font-size: .87rem;
+    font-weight: 700;
+    color: var(--coffee-dark);
+    white-space: nowrap;
+}
+
+.plan-badge {
+    position: absolute;
+    top: -.55rem;
+    right: .8rem;
+    padding: .12rem .5rem;
+    border-radius: 999px;
+    background: var(--coffee);
+    color: #fffdf8;
+    font-size: .58rem;
+    font-weight: 700;
+    letter-spacing: .09em;
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+@keyframes livePulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(63, 143, 95, .45);
+    }
+
+    70% {
+        box-shadow: 0 0 0 .42rem rgba(63, 143, 95, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(63, 143, 95, 0);
+    }
+}
+
 /* 16. Motion & accessibility ---------------------------------------------- */
 html.js [data-reveal] {
     opacity: 0;
