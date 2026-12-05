@@ -83,7 +83,7 @@ if css.count('{') != css.count('}'):
     problems.append('style.css: unbalanced braces')
 
 # 4. The sample PDF must be structurally intact.
-pdf = open(os.path.join(root, 'downloads/sweet-crumbs-sample.pdf'), 'rb').read()
+pdf = open(os.path.join(root, 'downloads/bare-and-gloss-sample.pdf'), 'rb').read()
 objs = {int(m.group(1)): m.start() for m in re.finditer(rb'(?m)^(\d+) 0 obj', pdf)}
 for number, offset in objs.items():
     if not pdf[offset:].startswith(b'%d 0 obj' % number):
@@ -91,7 +91,7 @@ for number, offset in objs.items():
 startxref = int(pdf[pdf.rindex(b'startxref\n') + 10:].split(b'\n')[0])
 if pdf[startxref:startxref + 4] != b'xref':
     problems.append('PDF: startxref does not point at the xref table')
-if b'sweetcrumbs.example' in pdf:
+if b'bareandgloss.example' in pdf:
     problems.append('PDF: still has the placeholder address')
 
 # 5. The deploy manifest must parse and point at real files.

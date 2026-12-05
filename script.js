@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sweet Crumbs — page behaviours
+   Bare & Gloss — page behaviours
    --------------------------------------------------------------------------
    Design notes (SOLID):
 
@@ -35,7 +35,7 @@
        to its static links and hides the parts that need live data.
        ---------------------------------------------------------------------- */
     var CONFIG = {
-        // Gumroad product permalink, e.g. 'https://yourname.gumroad.com/l/sweetcrumbs'.
+        // Gumroad product permalink, e.g. 'https://yourname.gumroad.com/l/bareandgloss'.
         // When set, "Continue to Gumroad" opens that product's checkout overlay.
         checkoutUrl: '',
 
@@ -652,7 +652,7 @@
 
         if (!badge || !text || count < 1) return noop(name);
 
-        text.textContent = count + (count === 1 ? ' baker bought this week' : ' bakers bought this week');
+        text.textContent = count + (count === 1 ? ' reader bought the book this week' : ' readers bought the book this week');
 
         return {
             name: name,
@@ -698,7 +698,7 @@
                     'Accept': 'application/json',
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ email: email, source: 'sweet-crumbs-free-sample' })
+                body: JSON.stringify({ email: email, source: 'bare-and-gloss-free-sample' })
             }).then(function (response) {
                 if (!response.ok) throw new Error('Signup failed: ' + response.status);
 
@@ -789,7 +789,7 @@
     }
 
     // Exposed for reuse and for adding behaviours without touching this file.
-    context.window.SweetCrumbs = {
+    context.window.BareAndGloss = {
         config: CONFIG,
         createApp: createApp,
         createScrollReveal: createScrollReveal,
