@@ -1,32 +1,34 @@
 /* ==========================================================================
    Bare & Gloss — styles
    --------------------------------------------------------------------------
-   A bare, editorial look: warm porcelain paper, ink text, and one high-gloss
-   wine accent. The page is organised as tokens → base → layout → components.
+   Quiet luxury: ivory paper, beige and champagne, soft blush, one espresso
+   accent, and an elegant serif paired with a clean sans.
    ========================================================================== */
 
 /* 1. Tokens --------------------------------------------------------------- */
 :root {
-    --porcelain: #f7f1ea;
-    --paper: #fffdfa;
-    --oat: #eee3d6;
-    --sand: #d9c7b8;
-    --petal: #e8cec7;
-    --ink: #231b19;
-    --muted: #78675e;
-    --line: rgba(35, 27, 25, 0.14);
-    --line-strong: rgba(35, 27, 25, 0.24);
-    --wine: #5b1e2f;
-    --wine-deep: #3c1120;
-    --wine-soft: #8a3550;
-    --cream: #fbf4ee;
+    --ivory: #fbf7f0;
+    --paper: #fffdf9;
+    --beige: #f1e7d9;
+    --sand: #e3d2be;
+    --champagne: #d9c0a0;
+    --champagne-soft: #ecddc9;
+    --blush: #f1dad5;
+    --ink: #2a2220;
+    --muted: #7b6c60;
+    --line: rgba(42, 34, 32, 0.13);
+    --line-strong: rgba(42, 34, 32, 0.24);
+    --bronze: #a2845f;
+    --bronze-deep: #7a5f42;
+    --espresso: #3a2f28;
+    --cream: #fdf8f1;
 
-    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
     --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --wrap: 1180px;
     --radius: 18px;
-    --shadow-soft: 0 28px 50px -34px rgba(35, 27, 25, 0.45);
+    --shadow-soft: 0 26px 44px -36px rgba(42, 34, 32, 0.42);
     --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
@@ -45,7 +47,7 @@ html {
 
 body {
     margin: 0;
-    background: var(--porcelain);
+    background: var(--ivory);
     color: var(--ink);
     font-family: var(--sans);
     font-size: 16px;
@@ -89,12 +91,12 @@ button {
 }
 
 ::selection {
-    background: var(--wine);
+    background: var(--bronze-deep);
     color: var(--cream);
 }
 
 :focus-visible {
-    outline: 2px solid var(--wine);
+    outline: 2px solid var(--bronze-deep);
     outline-offset: 3px;
     border-radius: 4px;
 }
@@ -121,7 +123,7 @@ button {
     left: 0.8rem;
     z-index: 200;
     padding: 0.7rem 1.1rem;
-    background: var(--wine);
+    background: var(--espresso);
     color: var(--cream);
     border-radius: 999px;
     font-size: 0.85rem;
@@ -141,8 +143,8 @@ button {
 /* 3. Reveal --------------------------------------------------------------- */
 html.js [data-reveal] {
     opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    transform: translateY(16px);
+    transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
     transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -175,7 +177,7 @@ html.js [data-reveal].is-visible {
     position: sticky;
     top: 0;
     z-index: 60;
-    background: rgba(247, 241, 234, 0.86);
+    background: rgba(251, 247, 240, 0.88);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid transparent;
@@ -195,16 +197,16 @@ html.js [data-reveal].is-visible {
 
 .wordmark {
     font-family: var(--serif);
-    font-size: 1.45rem;
+    font-size: 1.55rem;
     font-weight: 500;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     white-space: nowrap;
 }
 
 .wordmark em {
     font-style: italic;
     font-weight: 400;
-    color: var(--wine);
+    color: var(--bronze-deep);
 }
 
 .pill {
@@ -213,7 +215,7 @@ html.js [data-reveal].is-visible {
     gap: 0.5rem;
     padding: 0.4rem 0.75rem;
     border-radius: 999px;
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 500;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -221,26 +223,26 @@ html.js [data-reveal].is-visible {
 }
 
 .pill--book {
-    background: var(--oat);
-    color: var(--wine);
+    background: var(--champagne-soft);
+    color: var(--bronze-deep);
 }
 
 .pill--rose {
-    background: rgba(232, 206, 199, 0.55);
-    color: var(--wine);
-    border: 1px solid rgba(91, 30, 47, 0.12);
+    background: rgba(241, 218, 213, 0.65);
+    color: var(--bronze-deep);
+    border: 1px solid rgba(122, 95, 66, 0.16);
     letter-spacing: 0.14em;
 }
 
 .header-nav {
     display: flex;
     align-items: center;
-    gap: 1.6rem;
+    gap: 1.55rem;
     margin-left: auto;
 }
 
 .header-nav a {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: var(--muted);
     transition: color 0.2s var(--ease);
 }
@@ -274,7 +276,7 @@ html.js [data-reveal].is-visible {
 }
 
 .nav-toggle.is-open {
-    background: var(--oat);
+    background: var(--beige);
     border-color: var(--line-strong);
 }
 
@@ -306,7 +308,7 @@ html.js [data-reveal].is-visible {
     border: 1px solid transparent;
     border-radius: 999px;
     font-family: var(--sans);
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     font-weight: 500;
     line-height: 1.1;
     text-align: center;
@@ -321,18 +323,18 @@ html.js [data-reveal].is-visible {
     flex: none;
 }
 
-.btn--wine {
-    background: linear-gradient(180deg, #6a2439 0%, #51192b 55%, #451524 100%);
+.btn--espresso {
+    background: linear-gradient(180deg, #4b3d33 0%, #3a2f28 60%, #302620 100%);
     color: var(--cream);
-    box-shadow: 0 14px 26px -16px rgba(60, 17, 32, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    box-shadow: 0 14px 26px -18px rgba(58, 47, 40, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
-.btn--wine:hover {
+.btn--espresso:hover {
     transform: translateY(-1px);
-    box-shadow: 0 18px 30px -16px rgba(60, 17, 32, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    box-shadow: 0 18px 30px -18px rgba(58, 47, 40, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
-.btn--wine:active {
+.btn--espresso:active {
     transform: translateY(0);
 }
 
@@ -343,29 +345,19 @@ html.js [data-reveal].is-visible {
 }
 
 .btn--ghost:hover {
-    border-color: var(--ink);
-    background: rgba(255, 253, 250, 0.6);
-}
-
-.btn--cream {
-    background: var(--cream);
-    color: var(--wine-deep);
-    box-shadow: 0 18px 30px -20px rgba(0, 0, 0, 0.8);
-}
-
-.btn--cream:hover {
-    transform: translateY(-1px);
-    background: #fff;
+    border-color: var(--bronze-deep);
+    color: var(--bronze-deep);
+    background: rgba(255, 253, 249, 0.6);
 }
 
 .btn--sm {
     padding: 0.6rem 1.05rem;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
 }
 
 .btn--lg {
     padding: 1rem 1.75rem;
-    font-size: 1rem;
+    font-size: 0.98rem;
 }
 
 .btn-price {
@@ -377,17 +369,17 @@ html.js [data-reveal].is-visible {
 .hero {
     position: relative;
     overflow: hidden;
-    padding: 3.4rem 0 5.5rem;
+    padding: 3.6rem 0 5.8rem;
 }
 
 .hero::before {
     content: '';
     position: absolute;
-    top: -22rem;
-    right: -10rem;
-    width: 44rem;
-    height: 44rem;
-    background: radial-gradient(closest-side, rgba(232, 206, 199, 0.8), rgba(238, 227, 214, 0.35) 55%, transparent 72%);
+    top: -24rem;
+    right: -12rem;
+    width: 48rem;
+    height: 48rem;
+    background: radial-gradient(closest-side, rgba(241, 218, 213, 0.9), rgba(236, 221, 201, 0.4) 55%, transparent 72%);
     filter: blur(10px);
     pointer-events: none;
 }
@@ -395,11 +387,11 @@ html.js [data-reveal].is-visible {
 .hero::after {
     content: '';
     position: absolute;
-    bottom: -14rem;
-    left: -16rem;
-    width: 34rem;
-    height: 34rem;
-    background: radial-gradient(closest-side, rgba(217, 199, 184, 0.5), transparent 70%);
+    bottom: -16rem;
+    left: -18rem;
+    width: 36rem;
+    height: 36rem;
+    background: radial-gradient(closest-side, rgba(227, 210, 190, 0.45), transparent 70%);
     pointer-events: none;
 }
 
@@ -421,24 +413,24 @@ html.js [data-reveal].is-visible {
 }
 
 .hero h1 {
-    margin: 1.1rem 0 1.4rem;
+    margin: 1.15rem 0 1.35rem;
     font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(2.7rem, 6.2vw, 5.1rem);
-    line-height: 0.97;
-    letter-spacing: -0.03em;
+    font-weight: 400;
+    font-size: clamp(3.1rem, 7vw, 5.7rem);
+    line-height: 0.94;
+    letter-spacing: -0.02em;
 }
 
 .hero h1 em {
     font-weight: 300;
     font-style: italic;
-    color: var(--wine);
+    color: var(--bronze-deep);
 }
 
 .hero-lead {
     max-width: 32rem;
-    font-size: 1.06rem;
-    line-height: 1.65;
+    font-size: 1.02rem;
+    line-height: 1.7;
     color: var(--muted);
 }
 
@@ -456,15 +448,15 @@ html.js [data-reveal].is-visible {
     padding: 0.5rem 0.85rem;
     border: 1px solid var(--line);
     border-radius: 999px;
-    background: rgba(255, 253, 250, 0.55);
-    font-size: 0.82rem;
+    background: rgba(255, 253, 249, 0.6);
+    font-size: 0.8rem;
     color: var(--ink);
 }
 
 .chip svg {
     width: 15px;
     height: 15px;
-    color: var(--wine);
+    color: var(--bronze-deep);
     flex: none;
 }
 
@@ -477,15 +469,15 @@ html.js [data-reveal].is-visible {
 
 .hero-sample {
     margin-left: 0.2rem;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     color: var(--muted);
     text-decoration: underline;
     text-underline-offset: 3px;
-    text-decoration-color: rgba(120, 103, 94, 0.5);
+    text-decoration-color: rgba(123, 108, 96, 0.5);
 }
 
 .hero-sample:hover {
-    color: var(--wine);
+    color: var(--bronze-deep);
 }
 
 .proof {
@@ -494,7 +486,8 @@ html.js [data-reveal].is-visible {
     align-items: center;
     gap: 0.6rem;
     margin-top: 1.7rem;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.01em;
     color: var(--muted);
 }
 
@@ -502,25 +495,25 @@ html.js [data-reveal].is-visible {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    color: var(--wine);
+    color: var(--bronze-deep);
 }
 
 .buyers-pulse {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--wine-soft);
-    box-shadow: 0 0 0 0 rgba(138, 53, 80, 0.45);
+    background: var(--bronze);
+    box-shadow: 0 0 0 0 rgba(162, 132, 95, 0.45);
     animation: pulse 2.4s infinite;
 }
 
 @keyframes pulse {
     70% {
-        box-shadow: 0 0 0 7px rgba(138, 53, 80, 0);
+        box-shadow: 0 0 0 7px rgba(162, 132, 95, 0);
     }
 
     100% {
-        box-shadow: 0 0 0 0 rgba(138, 53, 80, 0);
+        box-shadow: 0 0 0 0 rgba(162, 132, 95, 0);
     }
 }
 
@@ -534,9 +527,9 @@ html.js [data-reveal].is-visible {
 .book {
     position: relative;
     width: min(100%, 404px);
-    transform: rotate(1.6deg);
+    transform: rotate(1.4deg);
     transition: transform 0.6s var(--ease);
-    filter: drop-shadow(0 36px 46px rgba(35, 27, 25, 0.28));
+    filter: drop-shadow(0 30px 40px rgba(42, 34, 32, 0.22));
 }
 
 .book:hover {
@@ -555,14 +548,14 @@ html.js [data-reveal].is-visible {
     border-radius: 50%;
     background: var(--paper);
     border: 1px solid var(--line);
-    color: var(--wine);
-    font-size: 0.64rem;
+    color: var(--bronze-deep);
+    font-size: 0.62rem;
     font-weight: 500;
     line-height: 1.25;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     text-align: center;
-    box-shadow: 0 16px 30px -18px rgba(35, 27, 25, 0.55);
+    box-shadow: 0 14px 26px -18px rgba(42, 34, 32, 0.45);
     transform: rotate(10deg);
 }
 
@@ -570,9 +563,9 @@ html.js [data-reveal].is-visible {
     position: relative;
     overflow: hidden;
     aspect-ratio: 3 / 4;
-    border-radius: 5px 18px 18px 5px;
-    background: var(--wine);
-    box-shadow: inset 3px 0 8px -3px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    border-radius: 4px 16px 16px 4px;
+    background: var(--espresso);
+    box-shadow: inset 3px 0 8px -3px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .book-photo {
@@ -590,7 +583,7 @@ html.js [data-reveal].is-visible {
     height: 150%;
     background: linear-gradient(105deg,
             rgba(255, 255, 255, 0) 0%,
-            rgba(255, 255, 255, 0.22) 45%,
+            rgba(255, 255, 255, 0.2) 45%,
             rgba(255, 255, 255, 0) 100%);
     transform: rotate(8deg);
     pointer-events: none;
@@ -606,45 +599,45 @@ html.js [data-reveal].is-visible {
     padding: 1.7rem 1.6rem;
     color: var(--cream);
     background: linear-gradient(180deg,
-            rgba(35, 20, 22, 0) 34%,
-            rgba(35, 18, 22, 0.5) 58%,
-            rgba(30, 13, 18, 0.92) 100%);
+            rgba(35, 26, 22, 0) 34%,
+            rgba(35, 26, 22, 0.48) 58%,
+            rgba(32, 23, 19, 0.9) 100%);
 }
 
 .book-brand {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: #f0d6cc;
+    color: #f0dcc4;
 }
 
 .book-title {
     margin: 0.55rem 0 0.9rem;
     font-family: var(--serif);
-    font-size: 2.05rem;
-    font-weight: 500;
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    font-size: 2.2rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.01em;
 }
 
 .book-title em {
     font-weight: 300;
     font-style: italic;
-    color: #f1cfc4;
+    color: #efd9c6;
 }
 
 .book-rule {
     width: 2.4rem;
     height: 1px;
     margin-bottom: 0.9rem;
-    background: rgba(251, 244, 238, 0.45);
+    background: rgba(253, 248, 241, 0.45);
 }
 
 .book-sub {
     max-width: 15rem;
-    font-size: 0.82rem;
-    line-height: 1.5;
-    color: rgba(251, 244, 238, 0.8);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: rgba(253, 248, 241, 0.82);
 }
 
 .book-foot {
@@ -653,24 +646,24 @@ html.js [data-reveal].is-visible {
     gap: 1rem;
     margin-top: 1.2rem;
     padding-top: 0.8rem;
-    border-top: 1px solid rgba(251, 244, 238, 0.22);
-    font-size: 0.66rem;
+    border-top: 1px solid rgba(253, 248, 241, 0.22);
+    font-size: 0.64rem;
     letter-spacing: 0.06em;
-    color: rgba(251, 244, 238, 0.6);
+    color: rgba(253, 248, 241, 0.62);
 }
 
 /* 7. Sections ------------------------------------------------------------- */
 .section {
-    padding: 5.5rem 0;
+    padding: 5.8rem 0;
 }
 
-.section--oat {
-    background: var(--oat);
+.section--beige {
+    background: var(--beige);
 }
 
 .section-head {
     max-width: 42rem;
-    margin: 0 auto 3.2rem;
+    margin: 0 auto 3.4rem;
     text-align: center;
 }
 
@@ -683,11 +676,11 @@ html.js [data-reveal].is-visible {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    font-size: 0.71rem;
+    font-size: 0.68rem;
     font-weight: 500;
-    letter-spacing: 0.26em;
+    letter-spacing: 0.28em;
     text-transform: uppercase;
-    color: var(--wine);
+    color: var(--bronze-deep);
 }
 
 .eyebrow::before {
@@ -698,22 +691,22 @@ html.js [data-reveal].is-visible {
     opacity: 0.55;
 }
 
-.eyebrow--cream {
-    color: #e6bdb2;
+.eyebrow--cta {
+    color: var(--bronze-deep);
 }
 
 h2 {
     margin: 0.9rem 0 1rem;
     font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(1.9rem, 3.6vw, 3rem);
-    line-height: 1.06;
-    letter-spacing: -0.025em;
+    font-weight: 400;
+    font-size: clamp(2.1rem, 4vw, 3.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
 }
 
 .section-lead {
-    font-size: 1.02rem;
-    line-height: 1.68;
+    font-size: 0.98rem;
+    line-height: 1.7;
     color: var(--muted);
 }
 
@@ -744,26 +737,26 @@ h2 {
     width: 2.9rem;
     height: 2.9rem;
     margin-bottom: 1.2rem;
-    border-radius: 12px;
-    background: var(--oat);
-    color: var(--wine);
+    border-radius: 50%;
+    background: var(--beige);
+    color: var(--bronze-deep);
 }
 
 .icon-tile svg {
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
 }
 
 .card h3 {
     margin-bottom: 0.5rem;
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 600;
     letter-spacing: -0.01em;
 }
 
 .card p {
-    font-size: 0.89rem;
-    line-height: 1.62;
+    font-size: 0.88rem;
+    line-height: 1.65;
     color: var(--muted);
 }
 
@@ -810,13 +803,13 @@ h2 {
     left: 0.9rem;
     padding: 0.4rem 0.7rem;
     border-radius: 999px;
-    background: rgba(255, 253, 250, 0.92);
+    background: rgba(255, 253, 249, 0.92);
     backdrop-filter: blur(6px);
-    font-size: 0.66rem;
+    font-size: 0.64rem;
     font-weight: 500;
     letter-spacing: 0.13em;
     text-transform: uppercase;
-    color: var(--wine);
+    color: var(--bronze-deep);
 }
 
 .recipe-body {
@@ -826,14 +819,14 @@ h2 {
 .recipe-body h3 {
     margin-bottom: 0.4rem;
     font-family: var(--serif);
-    font-size: 1.4rem;
+    font-size: 1.6rem;
     font-weight: 500;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.005em;
 }
 
 .recipe-body p {
-    font-size: 0.9rem;
-    line-height: 1.6;
+    font-size: 0.89rem;
+    line-height: 1.62;
     color: var(--muted);
 }
 
@@ -843,7 +836,7 @@ h2 {
     margin-top: 1.1rem;
     padding-top: 0.9rem;
     border-top: 1px solid var(--line);
-    font-size: 0.78rem;
+    font-size: 0.77rem;
     color: var(--muted);
 }
 
@@ -856,10 +849,63 @@ h2 {
 .recipe-meta svg {
     width: 14px;
     height: 14px;
-    color: var(--wine);
+    color: var(--bronze-deep);
 }
 
-/* 10. Contents ------------------------------------------------------------ */
+/* 10. Product edit -------------------------------------------------------- */
+.picks {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
+}
+
+.pick {
+    position: relative;
+    padding: 1.8rem 1.5rem 1.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.pick:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-soft);
+}
+
+.pick-num {
+    display: block;
+    margin-bottom: 1.4rem;
+    font-family: var(--serif);
+    font-size: 2.1rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--champagne);
+}
+
+.pick-tag {
+    margin-bottom: 0.35rem;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--bronze-deep);
+}
+
+.pick h3 {
+    margin-bottom: 0.5rem;
+    font-family: var(--serif);
+    font-size: 1.42rem;
+    font-weight: 500;
+}
+
+.pick p:last-child {
+    font-size: 0.87rem;
+    line-height: 1.65;
+    color: var(--muted);
+}
+
+/* 11. Contents ------------------------------------------------------------ */
 .toc {
     padding: 2.7rem 2.4rem 2.9rem;
     border: 1px solid var(--line);
@@ -870,18 +916,18 @@ h2 {
 
 .toc h2 {
     margin: 0;
-    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-size: clamp(1.9rem, 3.4vw, 2.7rem);
 }
 
 .toc h2 span {
     display: block;
     margin-top: 0.55rem;
     font-family: var(--sans);
-    font-size: 0.7rem;
+    font-size: 0.66rem;
     font-weight: 500;
-    letter-spacing: 0.24em;
+    letter-spacing: 0.26em;
     text-transform: uppercase;
-    color: var(--wine);
+    color: var(--bronze-deep);
 }
 
 .toc-chips {
@@ -896,28 +942,23 @@ h2 {
     padding: 0.5rem 0.9rem;
     border: 1px solid var(--line);
     border-radius: 999px;
-    background: var(--porcelain);
-    font-size: 0.84rem;
+    background: var(--ivory);
+    font-size: 0.82rem;
 }
 
 .toc-chips li.toc-more {
     border-style: dashed;
-    border-color: rgba(91, 30, 47, 0.35);
-    color: var(--wine);
+    border-color: rgba(122, 95, 66, 0.35);
+    color: var(--bronze-deep);
 }
 
-/* 11. Fix-it panel -------------------------------------------------------- */
+/* 12. Fix-it panel -------------------------------------------------------- */
 .fix-panel {
-    padding: 2.5rem 2.4rem;
+    padding: 2.6rem 2.5rem;
+    border: 1px solid var(--line);
     border-radius: 24px;
-    background: linear-gradient(140deg, #4d1728 0%, #38101d 55%, #2f0d18 100%);
-    color: var(--cream);
-    box-shadow: 0 40px 60px -40px rgba(35, 27, 25, 0.65);
-}
-
-.fix-panel::before {
-    content: '';
-    position: absolute;
+    background: linear-gradient(140deg, #fdf7ee 0%, #f8efe2 55%, #f5e9db 100%);
+    box-shadow: 0 30px 60px -50px rgba(42, 34, 32, 0.5);
 }
 
 .fix-label {
@@ -925,11 +966,11 @@ h2 {
     align-items: center;
     gap: 0.7rem;
     margin-bottom: 1.7rem;
-    font-size: 0.7rem;
+    font-size: 0.66rem;
     font-weight: 500;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #e2b8ad;
+    color: var(--bronze-deep);
 }
 
 .fix-num {
@@ -937,15 +978,15 @@ h2 {
     place-items: center;
     width: 1.7rem;
     height: 1.7rem;
-    border: 1px solid rgba(251, 244, 238, 0.35);
+    border: 1px solid rgba(122, 95, 66, 0.35);
     border-radius: 50%;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 0;
 }
 
 .fix-item {
     padding: 1.35rem 0;
-    border-top: 1px solid rgba(251, 244, 238, 0.16);
+    border-top: 1px solid var(--line);
 }
 
 .fix-item:last-child {
@@ -955,20 +996,20 @@ h2 {
 .fix-problem {
     margin-bottom: 0.4rem;
     font-family: var(--serif);
-    font-size: 1.22rem;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    color: #fdf7f2;
+    font-size: 1.45rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: var(--ink);
 }
 
 .fix-cause {
     max-width: 48rem;
-    font-size: 0.92rem;
-    line-height: 1.65;
-    color: rgba(251, 244, 238, 0.72);
+    font-size: 0.9rem;
+    line-height: 1.68;
+    color: var(--muted);
 }
 
-/* 12. Free sample --------------------------------------------------------- */
+/* 13. Free sample --------------------------------------------------------- */
 .sample {
     max-width: 58rem;
     margin-inline: auto;
@@ -977,14 +1018,14 @@ h2 {
     border-radius: 26px;
     background: var(--paper);
     text-align: center;
-    box-shadow: 0 30px 60px -50px rgba(35, 27, 25, 0.6);
+    box-shadow: 0 30px 60px -50px rgba(42, 34, 32, 0.5);
 }
 
 .sample-lead {
     max-width: 40rem;
     margin-inline: auto;
-    font-size: 0.98rem;
-    line-height: 1.7;
+    font-size: 0.96rem;
+    line-height: 1.72;
     color: var(--muted);
 }
 
@@ -995,7 +1036,7 @@ h2 {
     max-width: 38rem;
     margin: 1.9rem auto 2rem;
     text-align: left;
-    font-size: 0.9rem;
+    font-size: 0.89rem;
     color: var(--muted);
 }
 
@@ -1011,8 +1052,8 @@ h2 {
     left: 0;
     width: 0.7rem;
     height: 0.4rem;
-    border-left: 2px solid var(--wine);
-    border-bottom: 2px solid var(--wine);
+    border-left: 2px solid var(--bronze-deep);
+    border-bottom: 2px solid var(--bronze-deep);
     transform: rotate(-45deg);
 }
 
@@ -1041,7 +1082,7 @@ h2 {
 .sample-label {
     display: block;
     margin-bottom: 0.4rem;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--muted);
@@ -1053,14 +1094,14 @@ h2 {
     padding: 0.8rem 1rem;
     border: 1px solid var(--line-strong);
     border-radius: 12px;
-    background: var(--porcelain);
+    background: var(--ivory);
     font: inherit;
     font-size: 0.95rem;
     color: var(--ink);
 }
 
 .sample-input:focus-visible {
-    outline: 2px solid var(--wine);
+    outline: 2px solid var(--bronze-deep);
     outline-offset: 1px;
 }
 
@@ -1071,7 +1112,7 @@ h2 {
 .sample-status {
     min-height: 1.4rem;
     margin-top: 0.6rem;
-    font-size: 0.83rem;
+    font-size: 0.82rem;
     color: var(--muted);
 }
 
@@ -1085,11 +1126,11 @@ h2 {
 
 .sample-fine {
     margin-top: 0.2rem;
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     color: var(--muted);
 }
 
-/* 13. FAQ ----------------------------------------------------------------- */
+/* 14. FAQ ----------------------------------------------------------------- */
 .accordion {
     max-width: 50rem;
     margin-inline: auto;
@@ -1114,7 +1155,7 @@ h2 {
     padding: 1.3rem 0;
     border: 0;
     background: none;
-    font-size: 1.02rem;
+    font-size: 1rem;
     font-weight: 500;
     line-height: 1.45;
     color: var(--ink);
@@ -1124,7 +1165,7 @@ h2 {
 }
 
 .accordion-trigger:hover {
-    color: var(--wine);
+    color: var(--bronze-deep);
 }
 
 .accordion-icon {
@@ -1135,7 +1176,7 @@ h2 {
     height: 1.8rem;
     border: 1px solid var(--line);
     border-radius: 50%;
-    color: var(--wine);
+    color: var(--bronze-deep);
     transition: transform 0.3s var(--ease), background 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 
@@ -1146,8 +1187,8 @@ h2 {
 
 .accordion-item.is-open .accordion-icon {
     transform: rotate(45deg);
-    background: var(--wine);
-    border-color: var(--wine);
+    background: var(--espresso);
+    border-color: var(--espresso);
     color: var(--cream);
 }
 
@@ -1169,49 +1210,50 @@ h2 {
 .accordion-inner p {
     max-width: 44rem;
     padding: 0 2.4rem 1.4rem 0;
-    font-size: 0.94rem;
-    line-height: 1.68;
+    font-size: 0.92rem;
+    line-height: 1.7;
     color: var(--muted);
 }
 
-/* 14. Final call to action ------------------------------------------------ */
+/* 15. Final call to action ------------------------------------------------ */
 .final-cta {
     position: relative;
     overflow: hidden;
-    padding: 5.6rem 0;
-    background: linear-gradient(135deg, #5b1e2f 0%, #36101d 58%, #4a1626 100%);
-    color: var(--cream);
+    padding: 5.8rem 0;
+    background: linear-gradient(135deg, #edddc7 0%, #f7ecdf 52%, #f2ddd5 100%);
+    color: var(--ink);
+    border-top: 1px solid rgba(42, 34, 32, 0.08);
 }
 
 .final-cta::after {
     content: '';
     position: absolute;
-    top: -18rem;
+    top: -16rem;
     right: -8rem;
-    width: 36rem;
-    height: 36rem;
+    width: 34rem;
+    height: 34rem;
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(255, 225, 215, 0.16), transparent 70%);
+    background: radial-gradient(closest-side, rgba(255, 252, 245, 0.85), transparent 70%);
     pointer-events: none;
 }
 
 .final-cta-inner {
     position: relative;
-    max-width: 44rem;
+    max-width: 46rem;
     margin-inline: auto;
     text-align: center;
 }
 
 .final-cta h2 {
-    color: #fdf6f1;
+    color: var(--ink);
 }
 
 .final-cta p {
     max-width: 34rem;
     margin-inline: auto;
-    font-size: 1.02rem;
-    line-height: 1.68;
-    color: rgba(251, 244, 238, 0.76);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: #6a5a4c;
 }
 
 .final-cta .btn {
@@ -1220,15 +1262,17 @@ h2 {
 
 .final-note {
     margin-top: 1.1rem;
-    font-size: 0.78rem;
-    color: rgba(251, 244, 238, 0.55);
+    font-size: 0.76rem;
+    letter-spacing: 0.02em;
+    color: #8b7968;
 }
 
-/* 15. Footer -------------------------------------------------------------- */
+/* 16. Footer -------------------------------------------------------------- */
 .site-footer {
     padding: 3.2rem 0;
-    background: var(--ink);
-    color: rgba(251, 244, 238, 0.68);
+    border-top: 1px solid var(--line);
+    background: var(--beige);
+    color: var(--muted);
 }
 
 .footer-inner {
@@ -1240,8 +1284,8 @@ h2 {
 
 .footer-brand {
     font-family: var(--serif);
-    font-size: 1.25rem;
-    color: var(--cream);
+    font-size: 1.35rem;
+    color: var(--ink);
 }
 
 .footer-nav {
@@ -1249,7 +1293,7 @@ h2 {
     flex-wrap: wrap;
     gap: 0.8rem 1.4rem;
     margin-left: auto;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
 }
 
 .footer-nav a {
@@ -1257,18 +1301,18 @@ h2 {
 }
 
 .footer-nav a:hover {
-    color: var(--cream);
+    color: var(--ink);
 }
 
 .footer-note {
     width: 100%;
     padding-top: 1.1rem;
-    border-top: 1px solid rgba(251, 244, 238, 0.12);
-    font-size: 0.78rem;
-    color: rgba(251, 244, 238, 0.45);
+    border-top: 1px solid var(--line);
+    font-size: 0.76rem;
+    color: #9a8879;
 }
 
-/* 16. Sticky buy bar ------------------------------------------------------ */
+/* 17. Sticky buy bar ------------------------------------------------------- */
 .buy-bar {
     position: fixed;
     right: 0;
@@ -1277,7 +1321,7 @@ h2 {
     z-index: 70;
     padding: 0.65rem 0 calc(0.65rem + env(safe-area-inset-bottom));
     border-top: 1px solid var(--line);
-    background: rgba(255, 253, 250, 0.96);
+    background: rgba(255, 253, 249, 0.96);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
 }
@@ -1297,22 +1341,22 @@ h2 {
 
 .buy-bar-title {
     font-family: var(--serif);
-    font-size: 1rem;
+    font-size: 1.1rem;
     color: var(--ink);
 }
 
 .buy-bar-meta {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     color: var(--muted);
 }
 
 .buy-bar-btn {
     padding: 0.7rem 1.2rem;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     white-space: nowrap;
 }
 
-/* 17. Checkout dialog ----------------------------------------------------- */
+/* 18. Checkout dialog ------------------------------------------------------ */
 body.has-modal {
     overflow: hidden;
 }
@@ -1329,7 +1373,7 @@ body.has-modal {
 .modal-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(28, 19, 17, 0.55);
+    background: rgba(36, 28, 24, 0.5);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
 }
@@ -1342,7 +1386,7 @@ body.has-modal {
     padding: 2.2rem;
     border-radius: 22px;
     background: var(--paper);
-    box-shadow: 0 40px 80px -30px rgba(35, 27, 25, 0.65);
+    box-shadow: 0 40px 80px -30px rgba(42, 34, 32, 0.55);
 }
 
 .modal-dialog:focus {
@@ -1366,8 +1410,8 @@ body.has-modal {
 }
 
 .modal-close:hover {
-    background: var(--oat);
-    color: var(--wine);
+    background: var(--beige);
+    color: var(--bronze-deep);
 }
 
 .modal-close svg {
@@ -1381,12 +1425,12 @@ body.has-modal {
 
 .modal-title {
     margin: 0 0 0.6rem;
-    font-size: clamp(1.7rem, 3vw, 2.1rem);
+    font-size: clamp(1.9rem, 3vw, 2.3rem);
 }
 
 .modal-text {
-    font-size: 0.92rem;
-    line-height: 1.62;
+    font-size: 0.9rem;
+    line-height: 1.65;
     color: var(--muted);
 }
 
@@ -1396,7 +1440,7 @@ body.has-modal {
     margin: 1.4rem 0;
     padding-top: 1.2rem;
     border-top: 1px solid var(--line);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: var(--ink);
 }
 
@@ -1412,8 +1456,8 @@ body.has-modal {
     left: 0;
     width: 0.65rem;
     height: 0.38rem;
-    border-left: 2px solid var(--wine);
-    border-bottom: 2px solid var(--wine);
+    border-left: 2px solid var(--bronze-deep);
+    border-bottom: 2px solid var(--bronze-deep);
     transform: rotate(-45deg);
 }
 
@@ -1433,25 +1477,25 @@ body.has-modal {
     padding: 0.85rem 1rem;
     border: 1px solid var(--line);
     border-radius: 14px;
-    background: var(--porcelain);
+    background: var(--ivory);
     text-align: left;
     cursor: pointer;
     transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
 }
 
 .plan[aria-pressed="true"] {
-    border-color: var(--wine);
-    background: rgba(232, 206, 199, 0.28);
+    border-color: var(--bronze-deep);
+    background: rgba(236, 221, 201, 0.32);
 }
 
 .plan-name {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 500;
 }
 
 .plan-price {
-    font-size: 0.88rem;
-    color: var(--wine);
+    font-size: 0.86rem;
+    color: var(--bronze-deep);
 }
 
 .plan-badge {
@@ -1460,9 +1504,9 @@ body.has-modal {
     left: 0.9rem;
     padding: 0.12rem 0.5rem;
     border-radius: 999px;
-    background: var(--wine);
+    background: var(--bronze-deep);
     color: var(--cream);
-    font-size: 0.6rem;
+    font-size: 0.58rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
@@ -1478,19 +1522,19 @@ body.has-modal {
 
 .modal-foot {
     margin-top: 1rem;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     text-align: center;
     color: var(--muted);
 }
 
-/* 18. Legal pages --------------------------------------------------------- */
+/* 19. Legal pages --------------------------------------------------------- */
 .legal-page {
-    background: var(--porcelain);
+    background: var(--ivory);
 }
 
 .legal-bar {
     border-bottom: 1px solid var(--line);
-    background: rgba(247, 241, 234, 0.9);
+    background: rgba(251, 247, 240, 0.9);
 }
 
 .legal-bar-inner {
@@ -1502,29 +1546,29 @@ body.has-modal {
 }
 
 .legal-back {
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     color: var(--muted);
 }
 
 .legal-back:hover {
-    color: var(--wine);
+    color: var(--bronze-deep);
 }
 
 .legal-wrap {
     max-width: 46rem;
-    padding: 3.6rem 0 5rem;
+    padding: 3.8rem 0 5rem;
 }
 
 .legal-wrap h1 {
     margin: 0.8rem 0 0.5rem;
     font-family: var(--serif);
-    font-size: clamp(2rem, 4.4vw, 3rem);
-    font-weight: 500;
-    letter-spacing: -0.025em;
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: -0.015em;
 }
 
 .legal-updated {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     letter-spacing: 0.04em;
     color: var(--muted);
 }
@@ -1538,7 +1582,7 @@ body.has-modal {
 .legal-body h2 {
     margin: 2rem 0 0.6rem;
     font-family: var(--sans);
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 600;
     letter-spacing: 0;
 }
@@ -1549,22 +1593,22 @@ body.has-modal {
 
 .legal-body p {
     margin-bottom: 1rem;
-    font-size: 0.95rem;
-    line-height: 1.72;
+    font-size: 0.92rem;
+    line-height: 1.75;
     color: var(--muted);
 }
 
 .legal-body a {
-    color: var(--wine);
+    color: var(--bronze-deep);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
 .legal-body a:hover {
-    color: var(--wine-deep);
+    color: var(--ink);
 }
 
-/* 19. Responsive ---------------------------------------------------------- */
+/* 20. Responsive ---------------------------------------------------------- */
 @media (max-width: 1080px) {
     .hero-inner {
         gap: 2.8rem;
@@ -1573,11 +1617,15 @@ body.has-modal {
     .book {
         width: min(100%, 350px);
     }
+
+    .header-nav {
+        gap: 1.1rem;
+    }
 }
 
 @media (max-width: 960px) {
     .hero {
-        padding: 2.6rem 0 4.2rem;
+        padding: 2.8rem 0 4.4rem;
     }
 
     .hero-inner {
@@ -1597,7 +1645,8 @@ body.has-modal {
         width: min(100%, 330px);
     }
 
-    .cards {
+    .cards,
+    .picks {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -1611,7 +1660,7 @@ body.has-modal {
     }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 940px) {
     .header-nav {
         display: none;
     }
@@ -1627,9 +1676,11 @@ body.has-modal {
     .header-cta .btn {
         display: none;
     }
+}
 
+@media (max-width: 860px) {
     .section {
-        padding: 4.2rem 0;
+        padding: 4.4rem 0;
     }
 }
 
@@ -1644,7 +1695,7 @@ body.has-modal {
     }
 
     .wordmark {
-        font-size: 1.28rem;
+        font-size: 1.34rem;
     }
 
     .pill--book {
@@ -1652,11 +1703,11 @@ body.has-modal {
     }
 
     .hero h1 {
-        font-size: clamp(2.5rem, 11.5vw, 3.4rem);
+        font-size: clamp(3rem, 13vw, 3.9rem);
     }
 
     .hero-lead {
-        font-size: 1rem;
+        font-size: 0.98rem;
     }
 
     .hero-actions .btn {
@@ -1667,7 +1718,8 @@ body.has-modal {
         margin-left: 0;
     }
 
-    .cards {
+    .cards,
+    .picks {
         grid-template-columns: 1fr;
     }
 
@@ -1683,8 +1735,12 @@ body.has-modal {
         padding: 1.9rem 1.4rem;
     }
 
+    .fix-problem {
+        font-size: 1.3rem;
+    }
+
     .fix-cause {
-        font-size: 0.88rem;
+        font-size: 0.86rem;
     }
 
     .accordion-inner p {
@@ -1706,7 +1762,7 @@ body.has-modal {
 
     .buy-bar-btn {
         padding: 0.65rem 1rem;
-        font-size: 0.84rem;
+        font-size: 0.82rem;
     }
 
     .modal-dialog {
@@ -1718,13 +1774,13 @@ body.has-modal {
     .book-seal {
         width: 4.6rem;
         height: 4.6rem;
-        font-size: 0.58rem;
+        font-size: 0.56rem;
         top: -1.2rem;
         right: -0.6rem;
     }
 
     .buy-bar-title {
-        font-size: 0.9rem;
+        font-size: 1rem;
     }
 
     .buy-bar-meta {
