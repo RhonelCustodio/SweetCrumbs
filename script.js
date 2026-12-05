@@ -490,18 +490,29 @@
         if (!plans || !link || !label) return noop(name);
 
         var options = Array.prototype.slice.call(plans.querySelectorAll('[data-plan]'));
+        var chosenPlan = 'book';
+        var source = 'page';
 
         // Gumroad opens its payment overlay when the permalink asks for it.
         function urlFor(plan) {
             var base = plan === 'bundle' && CONFIG.bundleUrl ? CONFIG.bundleUrl : CONFIG.checkoutUrl;
             if (!base) return null;
 
-            return base + (base.indexOf('?') === -1 ? '?' : '&') + 'wanted=true';
+            // The UTM tags are what let a sale in Gumroad's dashboard point
+            // back at the button that sent it, so they travel with the flag.
+            var params = { wanted: 'true', utm_source: source, utm_medium: 'checkout' };
+            var query = Object.keys(params).map(function (key) {
+                return key + '=' + encodeURIComponent(params[key]);
+            }).join('&');
+
+            return base + (base.indexOf('?') === -1 ? '?' : '&') + query;
         }
 
         function select(plan) {
             var chosen = plan === 'bundle' && CONFIG.bundleUrl ? 'bundle' : 'book';
             var price = '$4.99';
+
+            chosenPlan = chosen;
 
             options.forEach(function (option) {
                 var isChosen = option.getAttribute('data-plan') === chosen;
@@ -524,9 +535,24 @@
             select(option.getAttribute('data-plan'));
         }
 
+        // Remember which button opened the dialog so the checkout link can carry
+        // its name into Gumroad's dashboard.
+        function onOpenClick(event) {
+            var opener = event.target.closest('[data-open-checkout]');
+            if (!opener) return;
+
+            var next = opener.getAttribute('data-checkout-source');
+            if (!next || next === source) return;
+
+            source = next;
+            select(chosenPlan);
+        }
+
         return {
             name: name,
             mount: function () {
+                doc.addEventListener('click', onOpenClick, true);
+
                 // The bundle needs its own permalink before it can be offered.
                 if (!CONFIG.bundleUrl) {
                     plans.setAttribute('hidden', '');
@@ -539,6 +565,7 @@
                 select('book');
             },
             unmount: function () {
+                doc.removeEventListener('click', onOpenClick, true);
                 plans.removeEventListener('click', onClick);
             }
         };

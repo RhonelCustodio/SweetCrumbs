@@ -155,7 +155,7 @@ ET
 endstream
 endobj
 5 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 8 0 R /F2 9 0 R >> >> /Contents 6 0 R >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 8 0 R /F2 9 0 R >> >> /Contents 6 0 R /Annots [10 0 R] >>
 endobj
 6 0 obj
 << /Length 2463 >>
@@ -311,20 +311,25 @@ endobj
 9 0 obj
 << /Title (Sweet Crumbs - Two Free Recipes) /Author (Sweet Crumbs) /Creator (Sweet Crumbs) /Producer (Sweet Crumbs) >>
 endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [60 194 460 207] /Border [0 0 0]
+/A << /S /URI /URI (https://sweetcrumbs-hctruh.freebuff.site/?utm_source=sample_pdf&utm_medium=pdf) >> >>
+endobj
 xref
-0 10
+0 11
 0000000000 65535 f 
 0000000015 00000 n 
 0000000064 00000 n 
 0000000127 00000 n 
 0000000263 00000 n 
 0000002707 00000 n 
-0000002843 00000 n 
-0000005358 00000 n 
-0000005455 00000 n 
-0000005557 00000 n 
+0000002860 00000 n 
+0000005375 00000 n 
+0000005472 00000 n 
+0000005574 00000 n 
+0000005708 00000 n 
 trailer
-<< /Size 10 /Root 1 0 R /Info 7 0 R >>
+<< /Size 11 /Root 1 0 R /Info 7 0 R >>
 startxref
-5691
+5900
 %%EOF
